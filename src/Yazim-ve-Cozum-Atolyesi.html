@@ -3006,7 +3006,15 @@ Kurallar: Resim önerisinde çizilecek/çekilecek şeyi açıklamada anlat; resm
 }
 
 /* ---------- dosya kaydetme / yedek ---------- */
+/* claude.ai dışında (indirilen dosya) tarayıcının kendi indirmesi kullanılır */
+function tarayiciIndir(name,data){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
 async function saveFile(name,data){
+  if(!dl&&!window.claude){try{tarayiciIndir(name,data);toast('Dosya indiriliyor')}catch(e){toast('Dosya kaydedilemedi.')}return}
   if(!dl){toast('Dosya kaydetme bu görünümde kullanılamıyor.');return}
   try{await dl.save({filename:name,data});toast('Dosya kaydedildi')}catch(e){if(!e||e.code!=='declined')toast('Dosya kaydedilemedi.')}
 }
@@ -3043,9 +3051,9 @@ async function fileSave(){
       if(await writeHandle())toast('Dosya bağlandı. Bundan sonraki değişiklikler otomatik kaydedilir.');return}
     catch(e){fileHandle=null;if(e&&e.name==='AbortError')return}
   }
-  if(!dl){toast('Bu görünümde dosya kaydı yok. Sayfayı Claude içinde aç.');return}
+  if(!dl&&window.claude){toast('Bu görünümde dosya kaydı yok. Sayfayı Claude içinde aç.');return}
   await prepVisuals(store.projects);
-  try{await dl.save({filename:dosyaAdi(),data:workspaceDocx()});fileDirty=false;lastFileSave=new Date();updFile();toast('Dosyaya kaydedildi')}
+  try{if(dl)await dl.save({filename:dosyaAdi(),data:workspaceDocx()});else tarayiciIndir(dosyaAdi(),workspaceDocx());fileDirty=false;lastFileSave=new Date();updFile();toast(dl?'Dosyaya kaydedildi':'Dosya indiriliyor')}
   catch(e){if(!e||e.code!=='declined')toast('Dosya kaydedilemedi.')}
 }
 async function openWorkspace(file){
