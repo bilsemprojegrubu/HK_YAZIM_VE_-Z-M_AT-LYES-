@@ -12,3 +12,5 @@ Tek dosyalık, çerçevesiz uygulama: `src/Yazim-ve-Cozum-Atolyesi.html`. Arayü
 
 ## Test
     node tests/disa-aktarma.js
+    node tests/sekmeler.js
+    node tests/yukle.js

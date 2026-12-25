@@ -18,7 +18,7 @@ jobs:
       url: ${{ steps.yayin.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p _site/src && cp index.html .nojekyll _site/ && cp src/*.html _site/src/
+      - run: mkdir -p _site/src && cp -r index.html .nojekyll manifest.webmanifest sw.js icons _site/ && cp src/*.html _site/src/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
