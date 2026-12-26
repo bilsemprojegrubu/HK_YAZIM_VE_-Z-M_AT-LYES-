@@ -44,6 +44,31 @@ let hata = 0;
   const d = await p.evaluate(() => [P.tur, P.hedefKelime, P.ton]);
   console.log('seçim:', d.join(' | '));
   if (d[0] !== 'E-posta' || d[1] !== 120) hata++;
+  // hedef kelime: her alt türün kendi sayısı olmalı; kurmacada yaşa göre artmalı
+  const hk = await p.evaluate(() => {
+    const k = [];
+    for (const g of GENRES) {
+      if (g.hikaye) continue;
+      for (const t of g.tur) if (!RAPOR_SAB[t] && !(HEDEF[g.id] || {})[t]) k.push(`${g.id}/${t}: hedef yok`);
+    }
+    for (const id of ['Hikâye ve roman', 'Çocuk kitabı']) {
+      const y = (id === 'Çocuk kitabı' ? YASLAR_COCUK : YASLAR).slice(0, -1).map(a => hedefOner({ kitapTuru: id, okurYas: a, tur: '' }));
+      if (y.some((v, i) => i && v <= y[i - 1])) k.push(id + ': yaşla artmıyor ' + y);
+    }
+    return k;
+  });
+  hk.forEach(x => console.log('KALDI', x)); hata += hk.length;
+  // ekrandan: tür, alt tür, yaş değişimi; elle yazılan sayı yaş değişince korunur
+  const w = () => p.evaluate(() => P.hedefKelime);
+  const git = async id => p.evaluate(id => { document.querySelector(`[data-act=tur-set][data-v="${id}"]`).click(); tab = 'fikir'; LV.fikir = 'butun'; render(); }, id);
+  const olc = [];
+  await p.evaluate(() => document.querySelector('[data-act=proj-new]').click());
+  await git('Mektup, dilekçe ve başvuru'); olc.push(await w());
+  await git('Hikâye ve roman'); olc.push(await w());
+  await git('Çocuk kitabı'); await p.selectOption('#f_okurYas', { index: 0 }); olc.push(await w());
+  await p.fill('#f_hedefKelime', '333'); await p.selectOption('#f_okurYas', { index: 3 }); olc.push(await w());
+  console.log('hedef (dilekçe, hikâye, 0–2 yaş, elle):', olc.join(' | '));
+  if (olc.join() !== '150,550,50,333') hata++;
   console.log(`tür uygunluk sorunu: ${sonuc.length}, sayfa hatası: ${E.length}`, E.slice(0, 3));
   await b.close();
   process.exit(sonuc.length || E.length || hata ? 1 : 0);

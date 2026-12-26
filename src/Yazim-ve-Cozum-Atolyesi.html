@@ -950,7 +950,7 @@ function zengin(q,id){
 }
 
 const ORNEK_SURUM=16;
-function sampleFor(id){const q=turUyum(zengin(sampleFor0(id),id));q.ornekSurum=ORNEK_SURUM;return q}
+function sampleFor(id){const q=turUyum(zengin(sampleFor0(id),id));q.hedefKelime=hedefOner(q);q.ornekSurum=ORNEK_SURUM;return q}
 function load(){
   try{const raw=localStorage.getItem(LS_KEY);if(raw){const o=JSON.parse(raw);if(o&&Array.isArray(o.projects)&&o.projects.length){store={projects:o.projects.map(norm).map(turUyum),active:o.active};}}}catch(e){storageOK=false;}
   if(!store.projects.length){store.projects=[sampleFor(GENRES[0].id)];}
@@ -1098,7 +1098,7 @@ function storyBrief(s){
 function formatSpec(s){
   const b=s.bolumler,w=P.hedefKelime;
   {const y=yb();if(y)return `BİÇİM (${G().id} — ${P.tur}): ${y.fmt}\nUzunluk: yaklaşık ${w} kelime${G().id==='Şiir ve derleme'?' (dize sayısını buna göre seç)':''}.`}
-  if(!P.sablon&&altF())return `BİÇİM (${P.tur}): ${altF().f} Uzunluk yaklaşık ${altF().w||w} kelime.`;
+  if(!P.sablon&&altF())return `BİÇİM (${P.tur}): ${altF().f} Uzunluk yaklaşık ${w} kelime.`;
   if(!P.sablon)return `BİÇİM: Serbest anlatı. Sahneler arasında gerekirse tek satırda “* * *” kullan. Başlık ekleme. Anlatı yaklaşık ${w} kelime olsun.`;
   const L=['BİÇİM (Markdown, şu sırayla):',
     'Anahtar Fikir: <hikâyenin ana mesajı tek cümle>   ← ilk satır, tam olarak bu biçimde',
@@ -1172,26 +1172,57 @@ const INS_G={
  'Kartlar':'Her kartı en çok üç satıra indir.'};
 /* f: alt türün kendi biçimi, w: önerilen kelime sayısı */
 const ALT_G={
- 'Çocuk kitabı':{'Tekerleme ve şarkı':{f:'Kısa, kafiyeli ve tekrarlı dizeler; her dize ayrı satırda, nakarat ve söyleyiş oyunu.',w:80},'Uyku hikâyesi':{f:'Sakin ve yumuşak anlatım; tekrar eden rahatlatıcı bir cümle, heyecansız ve huzurlu bir kapanış.',w:250}},
- 'Ders ve eğitim kitabı':{'Ders planı':{f:'Ders planı biçimi: ### Ders, sınıf ve süre; ### Kazanımlar; ### Araç ve gereçler; ### Giriş; ### Etkinlik adımları (dakikalarıyla); ### Ölçme ve değerlendirme.'},'Soru bankası / test kitabı':{f:'Numaralı sorular, A–E şıkları ayrı satırda, tek doğru; sonda cevap anahtarı ve kısa çözümler.'},'Öğretmen kılavuzu':{f:'Öğretmene seslenen dil: hazırlık, ders akışı, sorulacak sorular, olası yanlış kavramalar ve değerlendirme önerisi.'},'Bilgi kartı destesi':{f:'Yalnızca "::: Etiket — Başlık" kartları; her kartta tek fikir, 1–3 satır.',w:200}},
+ 'Çocuk kitabı':{'Tekerleme ve şarkı':{f:'Kısa, kafiyeli ve tekrarlı dizeler; her dize ayrı satırda, nakarat ve söyleyiş oyunu.'},'Uyku hikâyesi':{f:'Sakin ve yumuşak anlatım; tekrar eden rahatlatıcı bir cümle, heyecansız ve huzurlu bir kapanış.'}},
+ 'Ders ve eğitim kitabı':{'Ders planı':{f:'Ders planı biçimi: ### Ders, sınıf ve süre; ### Kazanımlar; ### Araç ve gereçler; ### Giriş; ### Etkinlik adımları (dakikalarıyla); ### Ölçme ve değerlendirme.'},'Soru bankası / test kitabı':{f:'Numaralı sorular, A–E şıkları ayrı satırda, tek doğru; sonda cevap anahtarı ve kısa çözümler.'},'Öğretmen kılavuzu':{f:'Öğretmene seslenen dil: hazırlık, ders akışı, sorulacak sorular, olası yanlış kavramalar ve değerlendirme önerisi.'},'Bilgi kartı destesi':{f:'Yalnızca "::: Etiket — Başlık" kartları; her kartta tek fikir, 1–3 satır.'}},
  'Anı ve biyografi':{'Biyografi':{f:'Üçüncü kişi; doğum ve yetişme, dönüm noktaları, eserler ya da katkılar, miras. Tarih ve olayları uydurma; bilinmeyeni [doğrulanacak] ile işaretle.'},'Günlük / mektup derlemesi':{f:'Her parça [Tarih] ve yer satırıyla başlar; birinci kişi, içten ve gündelik dil.'},'Söyleşi':{f:'Kısa tanıtım paragrafı, ardından Soru–Cevap biçimi. Söylenmemiş söz uydurma; yanıtı bilinmeyen yere [yanıt] yaz.'}},
- 'Şiir ve derleme':{'Haiku / kısa şiir':{f:'Üç dize (yaklaşık 5-7-5 hece), tek bir an ve doğa imgesi, açıklama yok.',w:20},'Klasik biçimli şiir':{f:'Seçilen ölçü (hece ya da aruz) ve kafiye düzeni bütün kıtalarda korunur; dörtlük ya da beyit düzeni.'},'Tekerleme':{f:'Ses tekrarı ve söyleyiş oyunu; kısa, hızlı okunan dizeler.',w:50}},
+ 'Şiir ve derleme':{'Haiku / kısa şiir':{f:'Üç dize (yaklaşık 5-7-5 hece), tek bir an ve doğa imgesi, açıklama yok.'},'Klasik biçimli şiir':{f:'Seçilen ölçü (hece ya da aruz) ve kafiye düzeni bütün kıtalarda korunur; dörtlük ya da beyit düzeni.'},'Tekerleme':{f:'Ses tekrarı ve söyleyiş oyunu; kısa, hızlı okunan dizeler.'}},
  'Deneme ve makale':{'Eleştiri / inceleme':{f:'Eserin künyesi, kısa tanıtım, güçlü ve zayıf yanlar örneklerle, gerekçeli kişisel değerlendirme.'},'Gezi yazısı':{f:'Başlık; yol, yer ve insan gözlemleri birinci kişiyle; duyusal ayrıntı ve pratik bilgi. Gidilmemiş yer anlatma.'}},
- 'Senaryo ve tiyatro':{'Tiyatro oyunu':{f:'Perde ve sahne başlıkları, kişiler listesi, KARAKTER ADI ve diyalog, parantez içinde sahne yönergesi. Kamera dili yok.'},'Radyo oyunu':{f:'Yalnızca duyulanlar: EFEKT:, MÜZİK: satırları ve KARAKTER ADI ile replik. Görüntü tarifi yok.'},'Monolog':{f:'Tek kişinin kesintisiz konuşması; başta kısa bir durum yönergesi, duraklar parantez içinde.'},'Reklam filmi senaryosu':{f:'Sahne sahne: GÖRÜNTÜ:, SES:, DIŞ SES: satırları; süre (saniye) ve sonda slogan.',w:100}},
+ 'Senaryo ve tiyatro':{'Tiyatro oyunu':{f:'Perde ve sahne başlıkları, kişiler listesi, KARAKTER ADI ve diyalog, parantez içinde sahne yönergesi. Kamera dili yok.'},'Radyo oyunu':{f:'Yalnızca duyulanlar: EFEKT:, MÜZİK: satırları ve KARAKTER ADI ile replik. Görüntü tarifi yok.'},'Monolog':{f:'Tek kişinin kesintisiz konuşması; başta kısa bir durum yönergesi, duraklar parantez içinde.'},'Reklam filmi senaryosu':{f:'Sahne sahne: GÖRÜNTÜ:, SES:, DIŞ SES: satırları; süre (saniye) ve sonda slogan.'}},
  'Haber ve röportaj':{'Röportaj':{f:'Başlık, kısa tanıtım, ardından Soru–Cevap. Söylenmemiş söz uydurma; yanıt bekleyen yere [yanıt] yaz.'},'Köşe yazısı':{f:'Başlık ve yazarın kendi görüşü; güncel bir olaydan yola çıkan kişisel yorum, net bir son cümle. Haber dili değil.'},'Portre':{f:'Başlık, kişiyi canlandıran bir sahne ya da ayrıntıyla giriş, yaşamı ve işi, tanıklıklar. Uydurma alıntı yok.'},'Gezi yazısı':{f:'Başlık; yol, yer ve insan gözlemleri birinci kişiyle; duyusal ayrıntı ve pratik bilgi. Gidilmemiş yer anlatma.'},'Eleştiri / inceleme':{f:'Eserin künyesi, kısa tanıtım, güçlü ve zayıf yanlar örneklerle, gerekçeli değerlendirme.'}},
- 'Masal, destan ve efsane':{'Destan':{f:'Yüce ve ritmik söyleyiş, kahramanın doğuşu, sınavları ve zaferi; dizeli ya da uyaklı bölümler.'},'Efsane':{f:'Gerçek bir yerin, adın ya da inancın nedenini anlatan kısa anlatı; "Derler ki…" havası. Uydurma kaynak gösterme.'},'Fabl':{f:'Kahramanlar hayvan ya da nesne; kısa olay, diyalog ve sonda açık bir ders cümlesi.',w:150},'Ninni ve tekerleme':{f:'Kısa, yumuşak, tekrarlı dizeler; her dize ayrı satırda, nakarat.',w:60},'Atasözü / deyim hikâyesi':{f:'Kısa bir olay anlatılır, sonda hangi atasözü ya da deyimin doğduğu söylenir. Kurguysa bunu belirt.'}},
- 'Şarkı sözü':{'Türkü / halk ezgisi':{f:'Dörtlükler, hece ölçüsü (7, 8 ya da 11), halk söyleyişi ve kavuştak (nakarat) dizeleri.',w:100},'Rap':{f:'[Kıta] ve [Nakarat] etiketleri; yoğun iç kafiye, akıcı ölçü, 16 dizelik kıtalar.',w:250},'Ninni':{f:'Çok kısa ve yumuşak dizeler, "ninni" tekrarı, sakin kapanış.',w:60},'Reklam müziği':{f:'15–30 saniyelik cıngıl: akılda kalıcı tek nakarat, marka adı için [Marka].',w:40}},
- 'Mektup, dilekçe ve başvuru':{'Kişisel mektup':{f:'Yer ve tarih, sıcak hitap, hâl hatır, anlatılacaklar, dilek ve imza. Resmî dilekçe kalıbı yok.',w:250},'Özgeçmiş (CV)':{f:'Düzyazı mektup değil: ### Kişisel bilgiler, ### Özet, ### Eğitim, ### Deneyim, ### Beceriler, ### Diller, ### Referanslar; maddeli, en yeni en üstte. Bilinmeyenler [köşeli parantez].',w:300},'E-posta':{f:'"Konu:" satırı, kısa hitap, 2–3 kısa paragraf, net istek, kapanış ve ad.',w:120},'Niyet mektubu':{f:'Başvurulan program ya da görev, neden bu alan, ilgili deneyim, hedefler, kapanış ve imza.',w:350},'Başvuru / ön yazı':{f:'Hitap, başvurulan pozisyon, uygunluğu gösteren iki–üç somut nitelik, görüşme isteği, imza.',w:250},'Referans / tavsiye mektubu':{f:'Tavsiye edenin ilişkisi ve süresi, kişinin somut güçlü yanları ve örnekleri, açık tavsiye cümlesi, imza ve iletişim.'},'İtiraz / şikâyet yazısı':{f:'Makam, "Konu:", olayın tarih sırasıyla kısa özeti, itiraz gerekçesi, açık talep, ekler, tarih ve imza.'},'Teşekkür / tebrik mektubu':{f:'Sıcak hitap, neye teşekkür ya da tebrik edildiği, içten bir dilek ve imza.',w:120}},
- 'Konuşma ve sunum':{'Sunum metni':{f:'Slayt slayt: "### Slayt 1 — Başlık", altında en çok üç madde ve "Konuşmacı notu:" satırı.'},'Tören konuşması':{f:'Protokole hitap, günün anlamı, teşekkür, kutlama ve dilekle kapanış.'},'Savunma / müdafaa':{f:'Hitap, iddianın özeti, gerekçeler ve dayanaklar sırasıyla, karşı savlara yanıt, açık talep.'},'Podcast bölümü':{f:'Açılış selamı ve konu, [müzik] işaretleri, bölümler, konuğa sorular, kapanış ve sonraki bölüm.',w:600},'Video / vlog metni':{f:'İlk cümlede kanca; GÖRÜNTÜ: ve SÖZ: satırları; sonda kısa çağrı.'},'Moderatör metni':{f:'Açılış, konuşmacı tanıtımları için [Ad Soyad], söz verme ve geçiş cümleleri, kapanış.'},'Tanıtım konuşması (pitch)':{f:'Sorun, çözüm, farkı, kanıt, istek; yaklaşık bir dakika.',w:130}},
- 'Pazarlama ve web içeriği':{'Blog yazısı':{f:'Başlık, merak uyandıran giriş, ### ara başlıklar, örnekler, sonuç ve tek çağrı.',w:600},'Ürün açıklaması':{f:'Ürün adı, tek cümlelik fayda, 3–5 madde özellik ve faydası, kullanım bilgisi. Bilinmeyen özellik [köşeli parantez].',w:120},'Reklam metni':{f:'Birkaç kısa seçenek: başlık, alt metin ve çağrı düğmesi metni.',w:60},'Sosyal medya gönderisi':{f:'Dikkat çeken ilk satır, kısa metin, çağrı ve birkaç etiket (#).',w:60},'E-bülten':{f:'Konu satırı, ön izleme cümlesi, selam, 2–3 kısa haber, tek ana çağrı.'},'Açılış sayfası (landing page)':{f:'### Ana başlık ve alt başlık, faydalar, nasıl çalışır, sık sorular, çağrı. Uydurma yorum yok.',w:350},'Basın bülteni':{f:'Başlık, şehir ve [Tarih], 5N1K giriş paragrafı, ayrıntı, [Yetkili] açıklaması için yer, kurum bilgisi ve iletişim.'},'SSS (sık sorulan sorular)':{f:'Her soru "### …?" başlığı, altında 1–3 cümlelik net yanıt.'}},
- 'Test ve sınav hazırlık':{'Konu anlatımı':{f:'Kısa kurallar, çözümlü örnekler, sık yapılan hatalar ve sonda birkaç pekiştirme sorusu.',w:450},'Formül ve özet kartları':{f:'Her kart "::: Hatırla — Başlık" ile başlar; altında formül ya da kural ve kısa örnek.',w:200},'Yazılı / klasik sınav':{f:'Numaralı açık uçlu sorular, puanları parantez içinde, sonda cevap ölçütleri. Şık yok.'},'Çalışma kâğıdı':{f:'Ad-soyad alanı, kısa yönerge, boşluk doldurma, eşleştirme ve kısa cevaplı etkinlikler.'},'Cevap anahtarı ve çözümler':{f:'Soru numarası, doğru cevap ve adım adım çözüm.'},'Mülakat / sözlü hazırlık':{f:'Olası soru, iyi bir cevabın ana noktaları ve takip sorusu. Şık yok.'}},
- 'Çizgi roman ve karikatür':{'Karikatür':{f:'Tek kare: ÇİZİM: tarifi ve en çok bir balon ya da alt yazı.',w:30},'Komik şerit (strip)':{f:'3–4 kare: kurulum, gelişme, vuruş; kare başına kısa balon.',w:60},'Storyboard (görsel senaryo)':{f:'Numaralı kareler: ÇEKİM:, GÖRÜNTÜ:, SES:, süre.'}},
+ 'Masal, destan ve efsane':{'Destan':{f:'Yüce ve ritmik söyleyiş, kahramanın doğuşu, sınavları ve zaferi; dizeli ya da uyaklı bölümler.'},'Efsane':{f:'Gerçek bir yerin, adın ya da inancın nedenini anlatan kısa anlatı; "Derler ki…" havası. Uydurma kaynak gösterme.'},'Fabl':{f:'Kahramanlar hayvan ya da nesne; kısa olay, diyalog ve sonda açık bir ders cümlesi.'},'Ninni ve tekerleme':{f:'Kısa, yumuşak, tekrarlı dizeler; her dize ayrı satırda, nakarat.'},'Atasözü / deyim hikâyesi':{f:'Kısa bir olay anlatılır, sonda hangi atasözü ya da deyimin doğduğu söylenir. Kurguysa bunu belirt.'}},
+ 'Şarkı sözü':{'Türkü / halk ezgisi':{f:'Dörtlükler, hece ölçüsü (7, 8 ya da 11), halk söyleyişi ve kavuştak (nakarat) dizeleri.'},'Rap':{f:'[Kıta] ve [Nakarat] etiketleri; yoğun iç kafiye, akıcı ölçü, 16 dizelik kıtalar.'},'Ninni':{f:'Çok kısa ve yumuşak dizeler, "ninni" tekrarı, sakin kapanış.'},'Reklam müziği':{f:'15–30 saniyelik cıngıl: akılda kalıcı tek nakarat, marka adı için [Marka].'}},
+ 'Mektup, dilekçe ve başvuru':{'Kişisel mektup':{f:'Yer ve tarih, sıcak hitap, hâl hatır, anlatılacaklar, dilek ve imza. Resmî dilekçe kalıbı yok.'},'Özgeçmiş (CV)':{f:'Düzyazı mektup değil: ### Kişisel bilgiler, ### Özet, ### Eğitim, ### Deneyim, ### Beceriler, ### Diller, ### Referanslar; maddeli, en yeni en üstte. Bilinmeyenler [köşeli parantez].'},'E-posta':{f:'"Konu:" satırı, kısa hitap, 2–3 kısa paragraf, net istek, kapanış ve ad.'},'Niyet mektubu':{f:'Başvurulan program ya da görev, neden bu alan, ilgili deneyim, hedefler, kapanış ve imza.'},'Başvuru / ön yazı':{f:'Hitap, başvurulan pozisyon, uygunluğu gösteren iki–üç somut nitelik, görüşme isteği, imza.'},'Referans / tavsiye mektubu':{f:'Tavsiye edenin ilişkisi ve süresi, kişinin somut güçlü yanları ve örnekleri, açık tavsiye cümlesi, imza ve iletişim.'},'İtiraz / şikâyet yazısı':{f:'Makam, "Konu:", olayın tarih sırasıyla kısa özeti, itiraz gerekçesi, açık talep, ekler, tarih ve imza.'},'Teşekkür / tebrik mektubu':{f:'Sıcak hitap, neye teşekkür ya da tebrik edildiği, içten bir dilek ve imza.'}},
+ 'Konuşma ve sunum':{'Sunum metni':{f:'Slayt slayt: "### Slayt 1 — Başlık", altında en çok üç madde ve "Konuşmacı notu:" satırı.'},'Tören konuşması':{f:'Protokole hitap, günün anlamı, teşekkür, kutlama ve dilekle kapanış.'},'Savunma / müdafaa':{f:'Hitap, iddianın özeti, gerekçeler ve dayanaklar sırasıyla, karşı savlara yanıt, açık talep.'},'Podcast bölümü':{f:'Açılış selamı ve konu, [müzik] işaretleri, bölümler, konuğa sorular, kapanış ve sonraki bölüm.'},'Video / vlog metni':{f:'İlk cümlede kanca; GÖRÜNTÜ: ve SÖZ: satırları; sonda kısa çağrı.'},'Moderatör metni':{f:'Açılış, konuşmacı tanıtımları için [Ad Soyad], söz verme ve geçiş cümleleri, kapanış.'},'Tanıtım konuşması (pitch)':{f:'Sorun, çözüm, farkı, kanıt, istek; yaklaşık bir dakika.'}},
+ 'Pazarlama ve web içeriği':{'Blog yazısı':{f:'Başlık, merak uyandıran giriş, ### ara başlıklar, örnekler, sonuç ve tek çağrı.'},'Ürün açıklaması':{f:'Ürün adı, tek cümlelik fayda, 3–5 madde özellik ve faydası, kullanım bilgisi. Bilinmeyen özellik [köşeli parantez].'},'Reklam metni':{f:'Birkaç kısa seçenek: başlık, alt metin ve çağrı düğmesi metni.'},'Sosyal medya gönderisi':{f:'Dikkat çeken ilk satır, kısa metin, çağrı ve birkaç etiket (#).'},'E-bülten':{f:'Konu satırı, ön izleme cümlesi, selam, 2–3 kısa haber, tek ana çağrı.'},'Açılış sayfası (landing page)':{f:'### Ana başlık ve alt başlık, faydalar, nasıl çalışır, sık sorular, çağrı. Uydurma yorum yok.'},'Basın bülteni':{f:'Başlık, şehir ve [Tarih], 5N1K giriş paragrafı, ayrıntı, [Yetkili] açıklaması için yer, kurum bilgisi ve iletişim.'},'SSS (sık sorulan sorular)':{f:'Her soru "### …?" başlığı, altında 1–3 cümlelik net yanıt.'}},
+ 'Test ve sınav hazırlık':{'Konu anlatımı':{f:'Kısa kurallar, çözümlü örnekler, sık yapılan hatalar ve sonda birkaç pekiştirme sorusu.'},'Formül ve özet kartları':{f:'Her kart "::: Hatırla — Başlık" ile başlar; altında formül ya da kural ve kısa örnek.'},'Yazılı / klasik sınav':{f:'Numaralı açık uçlu sorular, puanları parantez içinde, sonda cevap ölçütleri. Şık yok.'},'Çalışma kâğıdı':{f:'Ad-soyad alanı, kısa yönerge, boşluk doldurma, eşleştirme ve kısa cevaplı etkinlikler.'},'Cevap anahtarı ve çözümler':{f:'Soru numarası, doğru cevap ve adım adım çözüm.'},'Mülakat / sözlü hazırlık':{f:'Olası soru, iyi bir cevabın ana noktaları ve takip sorusu. Şık yok.'}},
+ 'Çizgi roman ve karikatür':{'Karikatür':{f:'Tek kare: ÇİZİM: tarifi ve en çok bir balon ya da alt yazı.'},'Komik şerit (strip)':{f:'3–4 kare: kurulum, gelişme, vuruş; kare başına kısa balon.'},'Storyboard (görsel senaryo)':{f:'Numaralı kareler: ÇEKİM:, GÖRÜNTÜ:, SES:, süre.'}},
  'Rapor ve iş yazısı':{'Proje önerisi':{f:'### Özet, ### Gerekçe ve amaç, ### Hedefler, ### Yöntem ve takvim, ### Bütçe, ### Beklenen sonuçlar.'},'Kılavuz / el kitabı':{f:'Amaç ve kapsam, numaralı adımlar, uyarılar, sık yapılan hatalar.'},'Politika notu':{f:'Tek sayfa: sorun, seçenekler, her birinin artı ve eksisi, önerilen karar.'},'Teknik doküman':{f:'Kapsam, gereksinimler, yapı, adımlar, tablo ve sorun giderme; açık ve kesin dil.'}}
 };
+/* ---------- hedef kelime: birim (hikâye, bölüm, belge…) başına önerilen uzunluk ---------- */
+const HEDEF={
+ 'Bilgi ve konu kitabı':{'Popüler bilim':900,'Rehber / nasıl yapılır':700,'Tarih':1000,'Başvuru kaynağı':500,'Kişisel gelişim':800,'Felsefe / düşünce':900},
+ 'Ders ve eğitim kitabı':{'Ders kitabı':700,'Çalışma kitabı':350,'Etkinlik kitabı':250,'Ders notu / özet':350,'Ders planı':450,'Öğretmen kılavuzu':600},
+ 'Akademik ve araştırma':{'Monografi':1500,'Tez uyarlaması':1500,'Derleme / editörlü kitap':1500,'Kuramsal inceleme':1500,'Saha araştırması':1500},
+ 'Anı ve biyografi':{'Anı':600,'Biyografi':800,'Otobiyografi':800,'Günlük / mektup derlemesi':300},
+ 'Deneme ve makale':{'Deneme':600,'Makale derlemesi':1000,'Eleştiri / inceleme':600,'Gezi yazısı':700},
+ 'Şiir ve derleme':{'Serbest şiir':80,'Klasik biçimli şiir':80,'Haiku / kısa şiir':20,'Tekerleme':40,'Şiir ve düzyazı derlemesi':300},
+ 'Senaryo ve tiyatro':{'Kısa film senaryosu':600,'Tiyatro oyunu':800,'Radyo oyunu':600,'Dizi bölümü':900,'Monolog':300,'Video oyunu senaryosu':500,'Etkileşimli kurgu':400,'Reklam filmi senaryosu':100},
+ 'Rapor ve iş yazısı':{'Faaliyet raporu':350,'Proje önerisi':500,'Kılavuz / el kitabı':400,'Politika notu':500,'Teknik doküman':500},
+ 'Haber ve röportaj':{'Haber':350,'Röportaj':700,'Haber analizi':600,'Araştırma haberi':1000,'Portre':700,'Köşe yazısı':500},
+ 'Mizah ve hiciv':{'Mizahi öykü':600,'Mizah köşe yazısı':400,'Hiciv':400,'Parodi':400,'Gözlem mizahı':350,'Stand-up metni':500,'Fıkra / nükte':80},
+ 'Masal, destan ve efsane':{'Masal':500,'Efsane':350,'Destan':600,'Halk hikâyesi':700,'Fabl':200,'Mitoloji uyarlaması':600,'Atasözü / deyim hikâyesi':250},
+ 'Şarkı sözü':{'Pop / alternatif':180,'Türkü / halk ezgisi':100,'Rap':300,'Ninni':60,'Marş / tezahürat':100,'Reklam müziği':40,'Çocuk şarkısı':100,'Beste için söz':150},
+ 'Mektup, dilekçe ve başvuru':{'Dilekçe':150,'Resmî mektup':200,'Kişisel mektup':300,'Başvuru / ön yazı':250,'Özgeçmiş (CV)':300,'Niyet mektubu':400,'Referans / tavsiye mektubu':250,'E-posta':120,'İtiraz / şikâyet yazısı':250,'Teşekkür / tebrik mektubu':120},
+ 'Konuşma ve sunum':{'Konuşma':400,'Sunum metni':300,'Tören konuşması':400,'Savunma / müdafaa':600,'Podcast bölümü':1200,'Video / vlog metni':250,'Moderatör metni':300,'Tanıtım konuşması (pitch)':130},
+ 'Pazarlama ve web içeriği':{'Blog yazısı':700,'Ürün açıklaması':120,'Reklam metni':40,'Sosyal medya gönderisi':60,'E-bülten':250,'Açılış sayfası (landing page)':350,'Basın bülteni':350,'Hakkımızda / marka hikâyesi':200,'SSS (sık sorulan sorular)':400},
+ 'Test ve sınav hazırlık':{'Konu anlatımı':500,'Soru bankası / test kitabı':600,'Deneme sınavı':900,'Çıkmış soru çözümleri':600,'Formül ve özet kartları':200,'Yazılı / klasik sınav':250,'Çalışma kâğıdı':250,'Cevap anahtarı ve çözümler':400,'Mülakat / sözlü hazırlık':350},
+ 'Çizgi roman ve karikatür':{'Çizgi roman':400,'Kısa çizgi hikâye':250,'Karikatür':30,'Storyboard (görsel senaryo)':300,'Manga tarzı bölüm':350,'Eğitici çizgi öykü':250,'Komik şerit (strip)':60},
+ 'Belge ve sertifika':{'Başarı belgesi':60,'Takdir ve teşekkür belgesi':60,'Katılım belgesi':50,'Kurs / eğitim bitirme belgesi':60,'Sertifika':60,'Diploma taslağı (kurum içi, kurs, dernek)':70,'Yarışma derece belgesi':60,'Gönüllülük belgesi':60,'Staj tamamlama belgesi':70,'Plaket ve ödül metni':50,'Hediye çeki / kupon':40,'Üyelik belgesi':50},
+ 'Kartlar':{'Bilgi kartı':150,'Çalışma / tekrar kartı (flashcard)':150,'Oyun kartı (soru–cevap, görev)':150,'Düğün davetiyesi':60,'Nişan / kına davetiyesi':60,'Doğum günü ve parti davetiyesi':50,'Etkinlik / toplantı davetiyesi':60,'Tebrik ve bayram kartı':40,'Teşekkür kartı':40,'Taziye ve anma kartı':50,'Hediye notu':25,'Kartvizit metni':25,'Menü / tarif kartı':120}};
+/* kurmacada yaş belirler */
+const HEDEF_YAS={'3–5 yaş':200,'6–8 yaş':550,'9–12 yaş':900,'13–17 yaş':1500,'Yetişkin':2000,'Tüm yaş grupları':800};
+const HEDEF_COCUK=[50,150,300,500,800,1200,300];
+function hedefOner(p){
+  p=p||P;
+  if(p.kitapTuru==='Hikâye ve roman')return HEDEF_YAS[p.okurYas]||550;
+  if(p.kitapTuru==='Çocuk kitabı'){const w=HEDEF_COCUK[YASLAR_COCUK.indexOf(p.okurYas)]||300;return p.tur==='Tekerleme ve şarkı'?Math.min(w,100):p.tur==='Uyku hikâyesi'?Math.min(w,400):w}
+  const t=HEDEF[p.kitapTuru];if(!t)return 550;
+  return t[p.tur]||Object.values(t)[0];
+}
 const altF=()=>(P&&ALT_G[G().id]||{})[P&&P.tur]||null;
 /* tür dışı etiketlerde "hikâye / sahne" sözcüğünü türün birimine çevirir */
 const tb=t=>yb()?String(t).replace(TERM_RE,termMap(G().unit,G().sahne)):t;
-const yb=()=>{const g=G();if(g.hikaye)return null;const y=YB[g.id];if(!y)return null;const a=altF();return a?{rol:y.rol,w:a.w||y.w,fmt:a.f}:y};
+const yb=()=>{const g=G();if(g.hikaye)return null;const y=YB[g.id];if(!y)return null;const a=altF();return a?{rol:y.rol,fmt:a.f}:y};
 const S_=(a,b)=>yb()?b:a;
 const YKURAL_GEN=`KURALLAR:
 - Yalnızca istenen metni yaz; önsöz, açıklama ya da “işte metin” gibi cümleler ekleme.
@@ -1598,7 +1629,7 @@ function fikirButun(){
   ${fld(KM.soru,'anaSoru',{rows:2,cls:'wide',ph:ph(OR.anaSoru,140)||'Yazı tek bir soruya yanıt arıyorsa, o soru nedir?'})}</div></section>
   <section class="card"><h2>Yazım üslubu</h2><p class="lead">Yapay zekâ metni nasıl yazsın? Ton, ${ANLATICI_G.has(GG.id)?'bakış, ':''}dil düzeyi ve uzunluk.</p><div class="grid">
   ${fld('Ton','ton',{opts:TONLAR})}${ANLATICI_G.has(GG.id)?fld('Anlatıcı bakış açısı','bakis',{opts:BAKIS})+fld('Zaman kipi','kip',{opts:KIPLER}):''}${fld('Dil düzeyi','dilSeviyesi',{opts:DILLER})}
-  ${fld('Hedef kelime sayısı (hikâye başına)','hedefKelime',{type:'number',min:20,max:4000,step:10})}
+  ${fld('Hedef kelime sayısı (hikâye başına)','hedefKelime',{type:'number',min:20,max:4000,step:10,hint:`Bu tür için önerilen: ${hedefOner()} kelime (${ANLATICI_G.has(GG.id)&&GG.hikaye?'okur yaşına göre':P.tur}). İstediğin sayıyı yazabilirsin.`})}
   ${fld('Yazım kalitesi','kalite',{opts:Object.keys(KALITE),hint:'Hızlı: kısa bekleme. Derin: daha özenli ama yavaş.'})}</div>
   ${G().hikaye?`<div class="checks" style="margin-top:14px"><label><input type="checkbox" data-b="sablon"${P.sablon?' checked':''}> Şablon yapısını kullan (Anahtar Fikir, deney ve veri ekranı, sentez, Düşün – Bul, Evde Yap)</label></div>`:''}</section>`;
 }
@@ -1775,7 +1806,7 @@ function yazHikaye(){
     <button class="btn sm" data-act="w-undo"${s.gecmis.length?'':' disabled'}>Geri al (${s.gecmis.length})</button>
     <button class="btn sm" data-act="drawer-toggle" aria-expanded="${toolsOpen}">Araçlar</button>
     <button class="btn sm" data-act="focus-toggle">${foc?'Odaktan çık':'Odak modu'}</button></div>
-  ${yb()?`<div class="card yzfmt" data-keep><b>${esc(G().id)} · yazım biçimi:</b> ${esc(yb().fmt)} <small>${esc(P.tur)} · önerilen uzunluk ~${yb().w} kelime.</small>${['Belge ve sertifika','Kartlar'].includes(G().id)?' '+canvaLink():''}</div>`:''}
+  ${yb()?`<div class="card yzfmt" data-keep><b>${esc(G().id)} · yazım biçimi:</b> ${esc(yb().fmt)} <small>${esc(P.tur)} · önerilen uzunluk ~${hedefOner()} kelime.</small>${['Belge ve sertifika','Kartlar'].includes(G().id)?' '+canvaLink():''}</div>`:''}
   <div class="page">${guide}
     <textarea id="metin" data-b="hikayeler.${i}.metin" placeholder="${yb()?'Metnini buraya yaz':'Hikâyeni buraya yaz'}. Yukarıdaki rehber planını gösterir; istersen yapay zekâya da yazdırabilirsin. Her yerini düzenleyebilirsin.">${esc(s.metin)}</textarea>
     <div class="meta" style="margin-top:8px"><span id="wc"></span><span>Hedef: ~${P.hedefKelime} kelime</span><span>Sahne ilerlemesi: ${Math.min(s.sonrakiSahne,n)}/${n}</span></div>
@@ -2732,7 +2763,7 @@ function promptSeriTek(){
 }
 function applySeri(o,per){
   const q=norm(Object.assign({id:uid()},cozFields(o)));q.sablon=false;q.ornek=false;q.hikayeler=[];
-  q.kitapTuru=TUR_OVR||(GENRES.some(g=>g.id===o.kitapTuru)?o.kitapTuru:q.kitapTuru);q.turNeden=COZ.turNeden||'';
+  q.kitapTuru=TUR_OVR||(GENRES.some(g=>g.id===o.kitapTuru)?o.kitapTuru:q.kitapTuru);q.turNeden=COZ.turNeden||'';q.hedefKelime=hedefOner(q);
   const low=t=>String(t||'').toLocaleLowerCase('tr-TR');
   const ids=(list,names)=>{const nm=(names||[]).map(low);const f=list.filter(x=>nm.some(n=>n&&(low(x.ad).includes(n)||n.includes(low(x.ad)))));return (f.length?f:list).map(x=>x.id)};
   per.forEach(x=>{
@@ -2923,7 +2954,7 @@ function applyCoz(o){
   const h=o.hikaye||{};const fields=cozFields(o);
   const q=norm(Object.assign({},COZ.hedef==='mevcut'?P:{id:uid()},fields));
   q.kitapTuru=TUR_OVR||(GENRES.some(g=>g.id===o.kitapTuru)?o.kitapTuru:q.kitapTuru);q.turNeden=COZ.turNeden||'';
-  if(COZ.hedef!=='mevcut'){q.sablon=false;q.ornek=false;q.hikayeler=[]}
+  if(COZ.hedef!=='mevcut'){q.hedefKelime=hedefOner(q);q.sablon=false;q.ornek=false;q.hikayeler=[]}
   const sahneler=(Array.isArray(h.sahneler)?h.sahneler:[]).filter(x=>x&&(x.baslik||x.ozet));
   const story=norm({hikayeler:[{baslik:String(h.baslik||o.ad||'Çözümlenen hikâye'),anahtarFikir:String(h.anahtarFikir||''),soru:String(h.soru||''),
     karakterIds:q.karakterler.map(c=>c.id),mekanIds:q.mekanlar.map(m=>m.id),sahneler,
@@ -3213,7 +3244,7 @@ document.addEventListener('input',e=>{
   if(el.dataset&&el.dataset.cz){const k=el.dataset.cz,v=el.type==='checkbox'?el.checked:el.value;if(k.startsWith('duz.'))COZ.duz[k.slice(4)]=v;else COZ[k]=v;return}
   if(!b)return;
   const v=el.type==='checkbox'?el.checked:el.type==='number'?(+el.value||0):el.value;
-  if(b==='tur'){setPath(P,b,v);const a=altF(),y=YB[G().id];if(a&&a.w)P.hedefKelime=a.w;else if(y&&!G().hikaye)P.hedefKelime=y.w;save();render();return}
+  if(b==='tur'||b==='okurYas'){const eski=hedefOner(P);setPath(P,b,v);if(b==='tur'||P.hedefKelime===eski)P.hedefKelime=hedefOner(P);save();render();return}
   if(b==='cikti.sablon'){const sab=(CIKTI_SAB[P.kitapTuru]||_SAB_K).find(x=>x[0]===v);if(sab){P.cikti=Object.assign({},cikti(P),sab[1]);save();render()}return}
   if(/^cikti\./.test(b)){P.cikti=Object.assign({},cikti(P),{[b.slice(6)]:v});save();render();return}
   setPath(P,b,v);if(/^cerceve\./.test(b)){save();render();return}if(/^gorseller\.\d+\./.test(b))gInput(b);if(b==='ad'){const o=$('#projsel option:checked');if(o)o.textContent=v}
@@ -3263,11 +3294,11 @@ document.addEventListener('click',e=>{
       if(P.ornek){let q=store.projects.find(x=>x.ornek&&x.kitapTuru===g.id);if(q&&(q.ornekSurum||0)<ORNEK_SURUM){const i=store.projects.indexOf(q),n=sampleFor(g.id);n.id=q.id;store.projects[i]=n;q=n}if(!q){q=sampleFor(g.id);store.projects.push(q)}
         P=q;store.active=q.id;selStory=(q.hikayeler[0]||{}).id||null;save();render();toast('Örnek proje açıldı: '+q.ad);break}
       P.kitapTuru=g.id;P.cikti=null;
-      if(!g.hikaye){P.sablon=false;if(YB[g.id])P.hedefKelime=YB[g.id].w}
+      if(!g.hikaye)P.sablon=false;
       if(!g.tur.includes(P.tur))P.tur=g.tur[0];
-      if(altF()&&altF().w)P.hedefKelime=altF().w;
       if(g.opts.ton&&!g.opts.ton.includes(P.ton))P.ton=g.opts.ton[0];else if(!g.opts.ton&&!TONLAR.includes(P.ton))P.ton=TONLAR[0];
       P.okurYas=yasEs(P.okurYas,g.opts.okurYas||YASLAR);
+      P.hedefKelime=hedefOner(P);
       const yo=g.opts['kurgu.yapi']||YAPILAR;if(!yo.includes(P.kurgu.yapi))P.kurgu.yapi=yo[0];
       save();render();toast('Yazı türü: '+g.id);break}
     case 'coz-paste':{const ta=$('#kaynak');if(!ta)break;
