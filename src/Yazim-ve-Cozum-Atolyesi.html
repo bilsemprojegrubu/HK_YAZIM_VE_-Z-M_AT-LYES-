@@ -434,6 +434,7 @@ function norm(p){
     kitapTuru:'Hikâye ve roman',turNeden:'',donem:'',atmosfer:'',onsoz:'',kapanis:'',analiz:'',yorumlar:[],ornek:false};
   p=Object.assign(d,p||{});
   p.cerceve=Object.assign({stil:'Yok',renk:'Yeşil'},p.cerceve||{});
+  p.ek=Object.assign({},p.ek||{});
   p.belgeTasarim=Object.assign({stil:'Otomatik',renk:'Bordo',muhur:'Rozet',yon:'Otomatik'},p.belgeTasarim||{});
   p.cikti=p.cikti&&typeof p.cikti==='object'?p.cikti:null;
   p.id=p.id||uid();
@@ -577,7 +578,7 @@ function sampleFor0(id){
     const k=[{id:uid(),ad:'Merve',rol:ROLLER[1],yas:'30’lu yaşlar',odak:'Karar vermek',kusur:'Ertelemeyi sever',imza:'Biraz daha bekleyeyim.',konusma:'Kısa, düşünceli, sık duraklar',gorunum:'Elinde eski bir bavul, ince bir palto',hikayedeRol:'Gitmekle kalmak arasında kalmış yolcu.',istekKorku:'İster: yeni bir hayat. Korkar: geri dönülmezlikten.'},
       {id:uid(),ad:'Celal',rol:ROLLER[0],yas:'60’lı yaşlar',odak:'Trenleri uğurlamak',kusur:'Kendi yolculuğunu hiç yapmadı',imza:'Biri kalıp ışığı yakmalı.',konusma:'Yavaş, sakin, şaka katar',gorunum:'Gar şefi şapkası, elinde fener',hikayedeRol:'Merve’ye cesaret verir; kendi payına kalmayı seçmiştir.',istekKorku:'İster: bir yolcunun gitmesi. Korkar: boş perondan.'}];
     const m=[{id:uid(),ad:'Küçük gar',aciklama:'Tek peronlu, tek banklı, eski saatli bir taşra garı.',duyu:'Rüzgâr, ray sesi, uzaktan düdük'}];
-    return norm(Object.assign({},base,{ad:'Örnek: Son Tren',ustBaslik:'Kısa Film Dizisi',kitapAdi:'Son Tren',tur:'Kısa film senaryosu',okurYas:YASLAR[4],
+    return norm(Object.assign({},base,{ad:'Örnek: Son Tren',ustBaslik:'Kısa Film',kitapAdi:'Son Tren',tur:'Kısa film senaryosu',okurYas:YASLAR[4],
       okurTanim:'Kısa film çeken ve oyun yazan genç yönetmenler ile oyuncular.',anaSoru:'Gitmek için doğru an var mıdır, yoksa cesaret mi gerekir?',ton:TONLAR[0],dilSeviyesi:DILLER[1],hedefKelime:250,
       tema:{ana:'Karar ve cesaret',mesaj:'Bazen ışığı yakan da yolculuğun parçasıdır.',alt:['Yalnızlık','Veda','Umut'],motifler:['Fener','Saat','Tren düdüğü']},karakterler:k,mekanlar:m,
       donem:'Günümüz, gece',atmosfer:'Serin, rüzgârlı, sessiz',
@@ -589,7 +590,7 @@ function sampleFor0(id){
         [['Celal’in sırrı','Kırk yıl hiç trene binmediğini söyler.','Küçük gar'],['Düdük sesi','Uzaktan bir yük treni yaklaşır.'],['Yola çıkış','Merve bavulunu alıp raylara yürür.']],
         'SAHNE 2 — DIŞ. KÜÇÜK GAR – GECE\n\nRüzgâr esiyor. Fener, bankın üstünde titrek bir ışık yayıyor.\n\nCELAL\nBen kırk yıl bu peronda trenleri uğurladım. Hiçbirine binmedim.\n\nMERVE\nNeden?\n\nCELAL\n(gülümseyerek)\nBiri kalıp ışığı yakmalıydı.\n\nUzaktan bir düdük sesi duyulur. Merve ayağa kalkar.\n\nMERVE\nBu gece başka tren yok demiştin.\n\nCELAL\nYük treni. Ama o da bir yere gidiyor.\n\nMerve gülümser, bavulunu kucaklar ve raylara doğru yürür. Fener arkasında yanmaya devam eder.',{karakterIds:k.map(x=>x.id),mekanIds:[m[0].id]})]}));
   },
-  'Rapor ve iş yazısı':()=>norm(Object.assign({},base,{ad:'Örnek: Okulda Atık Azaltma Raporu',ustBaslik:'Proje Rapor Serisi',kitapAdi:'Okulda Atık Azaltma Projesi: Dönem Raporu',tur:'Faaliyet raporu',okurYas:YASLAR[4],
+  'Rapor ve iş yazısı':()=>norm(Object.assign({},base,{ad:'Örnek: Okulda Atık Azaltma Raporu',ustBaslik:'[Okul Adı] Atık Azaltma Projesi',kitapAdi:'Okulda Atık Azaltma Projesi: Dönem Raporu',tur:'Faaliyet raporu',okurYas:YASLAR[4],
     okurTanim:'Okul yönetimi, öğretmenler ve veli birliği; karar vermek için kısa ve net bilgi isteyen okurlar.',anaSoru:'Okulda üretilen atık nasıl azaltılabilir ve proje ne kadar başarılı oldu?',ton:TONLAR[0],dilSeviyesi:DILLER[1],hedefKelime:300,
     tema:{ana:'Okulda atık azaltma projesinin dönem sonuçları',mesaj:'Proje atığı azalttı; bahar döneminde tüm sınıflara yaygınlaştırılması önerilir.',alt:['Kâğıt atığı','Ayrı toplama','Eylem planı'],motifler:['Aylık atık (kg)','Toplama kutusu']},
     kurgu:{yapi:'Özet → bulgular → öneriler',catisma:'Okulda kâğıt ve ambalaj atığı hızla artıyor.',doruk:'Aylık kâğıt atığı dönem içinde düzenli olarak düştü.',cozum:'Çift taraflı baskı ve ayrı toplama kutuları yaygınlaştırılsın.',sonSoru:'Yaygınlaştırma bütçesi onaylanacak mı?'},
@@ -700,7 +701,7 @@ function sampleFor0(id){
         [['Sayfa 1','Pil yavaşlar.','Çatı katı atölyesi'],['Sayfa 2','Tarçın kabloyu getirir.']],
         'SAYFA 1\n\nKARE 1\nÇİZİM: Pil yavaşça sallanıyor, gözleri sönükleşiyor.\nPİL: “Bi…ip… bi…”\n\nKARE 2\nÇİZİM: Tarçın şaşkın, kuyruğu dik.\nSES: BZZT\n\nKARE 3\nÇİZİM: Tarçın dişleriyle şarj kablosunu sürüklüyor.\n\nKARE 4\nÇİZİM: Pil’in gözleri yeniden parlıyor, ikisi gülümsüyor.\nPİL: “Teşekkürler, Tarçın!”',{karakterIds:k.map(x=>x.id),mekanIds:[m[0].id]})]}));
   },
-  'Test ve sınav hazırlık':()=>norm(Object.assign({},base,{ad:'Örnek: Çembersel Hareket (Konu + Test)',ustBaslik:'Sınav Hazırlık Serisi',kitapAdi:'Çembersel Hareket: Konu Anlatımı ve Test',tur:'Konu anlatımı',okurYas:YASLAR[4],
+  'Test ve sınav hazırlık':()=>norm(Object.assign({},base,{ad:'Örnek: Çembersel Hareket (Konu + Test)',ustBaslik:'YKS Fizik',kitapAdi:'Çembersel Hareket: Konu Anlatımı ve Test',tur:'Konu anlatımı',okurYas:YASLAR[4],
     okurTanim:'Genel sınavlara (ör. YKS, okul yazılıları) hazırlanan ve fizikte çembersel hareketi tazelemek isteyen öğrenciler.',anaSoru:'Çembersel hareket soruları hangi üç bağıntıyla çözülür?',ton:TONLAR[0],dilSeviyesi:DILLER[1],hedefKelime:300,
     tema:{ana:'Düzgün çembersel hareket',mesaj:'Hız büyüklüğü sabit kalsa da yön değiştiği için merkezcil ivme vardır: a = v²/r.',alt:['Periyot ve frekans','Çizgisel hız','Merkezcil ivme'],motifler:['T ve f','v = 2πr/T','a = v²/r']},
     kurgu:{yapi:'Kazanım → konu anlatımı → çözümlü örnek → test → cevap anahtarı',catisma:'Öğrenciler sabit hızı sabit ivme sanır.',doruk:'Üç soruluk mini test.',cozum:'Çözümlü cevap anahtarı.',sonSoru:'Merkezcil kuvvet nasıl hesaplanır?'},
@@ -722,7 +723,7 @@ function sampleFor0(id){
       hk('Oyun ve Bilgi Kartları','Düğünde dağıtılacak eğlenceli soru, cevap ve görev kartları.','',
       [['Soru kartı','Çifti tanıma sorusu.'],['Cevap kartı','Sorunun cevabı.'],['Görev kartı','Masaya özel eğlence görevi.']],
       '::: Soru — İlk tanışma\nElif ile Mert ilk nerede tanıştı?\n\n::: Cevap — İlk tanışma\n[Cevabı buraya yaz.]\n\n::: Görev — Fotoğraf köşesi\nMasanızla birlikte en eğlenceli pozu verin.\n\n::: İpucu — Fotoğraf\nÇekilen kareler çifte hediye edilecektir.')]})),
-  'Belge ve sertifika':()=>norm(Object.assign({},base,{ad:'Örnek: Fen Kulübü Belgeleri',ustBaslik:'Okul Kulüpleri Belge Seti',kitapAdi:'Fen Kulübü Başarı ve Katılım Belgeleri',tur:'Başarı belgesi',okurYas:YASLAR[4],
+  'Belge ve sertifika':()=>norm(Object.assign({},base,{ad:'Örnek: Fen Kulübü Belgeleri',ustBaslik:'[Okul Adı] Fen Kulübü',kitapAdi:'Fen Kulübü Başarı ve Katılım Belgeleri',tur:'Başarı belgesi',okurYas:YASLAR[4],
     okurTanim:'Okul fen kulübünde proje yapan öğrenciler ve onların aileleri.',anaSoru:'Başarı ve katılım, kısa ve resmî bir dille nasıl onaylanır?',ton:TONLAR[0],dilSeviyesi:DILLER[1],hedefKelime:100,
     tema:{ana:'Kulüp başarı ve katılım belgeleri',mesaj:'Emek ve katılım, belgeyle teşekkür edilir.',alt:['Başarı','Katılım'],motifler:['Mikroskop','Yıldız']},
     kurgu:{yapi:'Başlık → alıcı → gerekçe → tarih ve imza',catisma:'Öğrencilerin emeği belgelenmek istenir.',doruk:'Onay cümlesi.',cozum:'Tarih ve imza.',sonSoru:'Hangi yetkili imzalayacak?'},
@@ -1062,6 +1063,8 @@ function bible(){
   if(sahneli&&p.mekanlar.length){L.push('\nMEKÂNLAR:');p.mekanlar.forEach(m=>L.push(`- ${m.ad}: ${m.aciklama||''}${m.duyu?' (duyular: '+m.duyu+')':''}${m.betim?' [betimleme: '+m.betim+']':''}`))}
   if(sahneli&&p.karakterler.length){L.push('\nKARAKTERLER:');p.karakterler.forEach(c=>L.push(tb(`- ${c.ad} [${c.rol}${c.yas?', '+c.yas:''}] `)+[kv('odak',c.odak),kv('kusur',c.kusur),kv('istek/korku',c.istekKorku),kv('imza cümlesi',c.imza),kv('konuşma tarzı',c.konusma),kv('görünüm/eşya',c.gorunum),kv(tb('hikâyedeki rolü'),c.hikayedeRol)].filter(Boolean).join(' | ')))}
   if(betimli){const bl=betimBlock(p);L.push(...(h&&p.sablon?bl:bl.filter(x=>!x.startsWith('- Deney'))))}
+  const ek=ekAlanlar(p).filter(a=>String((p.ek||{})[a[0]]||'').trim());
+  if(ek.length){L.push('\nTÜRE ÖZGÜ BİLGİLER (aynen kullan; burada olmayan ad, tarih ya da kaynağı uydurma):');ek.forEach(a=>L.push(`- ${a[1]}: ${p.ek[a[0]].trim()}`))}
   const k=p.kurgu;const kl=[kv('Anlatı yapısı',k.yapi),kv(fl('kurgu.catisma','Ana çatışma'),k.catisma),kv(fl('kurgu.doruk','Doruk'),k.doruk),kv(fl('kurgu.cozum','Çözüm'),k.cozum),kv(fl('kurgu.sonSoru','Seri sonu fikri'),k.sonSoru)].filter(Boolean);
   if(kl.length){L.push(h?'\nGENEL KURGU:':'\nGENEL PLAN:');kl.forEach(x=>L.push('- '+x))}
   return L.join('\n');
@@ -1560,12 +1563,27 @@ const KT={
 const GENRES=Object.keys(KT).map(id=>Object.assign({id,ad:id,tabs:null,tabAd:{},fl:{},opts:{},hikaye:false},KT[id]));
 GENRES.forEach(g=>{if(TON_G[g.id])g.opts=Object.assign({},g.opts,{ton:TON_G[g.id]});if(g.id==='Şiir ve derleme')g.opts=Object.assign({},g.opts,{'kurgu.yapi':['Tek şiir: imgeden duyguya','Numaralı bölümlerden oluşan şiir','Temaya göre sıralanan derleme','Serbest']})});
 /* türe uymayan, hiç değiştirilmemiş varsayılanları türün kendi seçeneğine çevirir */
-function turUyum(p){const g=GENRES.find(x=>x.id===p.kitapTuru);if(!g)return p;if(p.tur==='Oyun senaryosu')p.tur='Video oyunu senaryosu';if(p.tur===TURLER[0]&&!g.tur.includes(p.tur))p.tur=g.tur[0];const t=g.opts.ton;if(t&&!t.includes(p.ton)&&p.ton===TONLAR[0])p.ton=t[0];const y=g.opts['kurgu.yapi'];if(y&&p.kurgu&&p.kurgu.yapi===YAPILAR[0])p.kurgu.yapi=y[0];return p}
+const ESKI_UST={'Proje Rapor Serisi':'[Okul Adı] Atık Azaltma Projesi','Sınav Hazırlık Serisi':'YKS Fizik','Kısa Film Dizisi':'Kısa Film','Okul Kulüpleri Belge Seti':'[Okul Adı] Fen Kulübü'};
+function turUyum(p){if(p.ornek&&ESKI_UST[p.ustBaslik])p.ustBaslik=ESKI_UST[p.ustBaslik];const g=GENRES.find(x=>x.id===p.kitapTuru);if(!g)return p;if(p.tur==='Oyun senaryosu')p.tur='Video oyunu senaryosu';if(p.tur===TURLER[0]&&!g.tur.includes(p.tur))p.tur=g.tur[0];const t=g.opts.ton;if(t&&!t.includes(p.ton)&&p.ton===TONLAR[0])p.ton=t[0];const y=g.opts['kurgu.yapi'];if(y&&p.kurgu&&p.kurgu.yapi===YAPILAR[0])p.kurgu.yapi=y[0];return p}
 let TUR_OVR=null;
 const G=()=>GENRES.find(x=>x.id===(TUR_OVR||(P&&P.kitapTuru)))||GENRES[0];
 const visTabs=()=>{const g=G(),Cx=cikti(P);return TABS.filter(t=>(!g.tabs||g.tabs.includes(t[0]))&&(t[0]!=='onsoz'||Cx.onsoz||Cx.kapanis)).map(t=>[t[0],g.tabAd[t[0]]||t[1]])};
 function genNote(){const g=G();return (g.id===GENRES[0].id?'':`\nYAZI TÜRÜ: ${g.id}. ${g.yonerge}\n`)+sabNote()}
 /* terimler: bölüm / şiir türlerinde arayüz metnindeki "hikâye" ve "sahne" sözcüklerini Türkçe ek uyumuyla değiştirir */
+/* kitap olmayan türlerde "kitap" sözcüğünün karşılığı: [yalın, tamlayan, belirtme] */
+const KITAP_G=new Set(['Hikâye ve roman','Çocuk kitabı','Bilgi ve konu kitabı','Ders ve eğitim kitabı','Akademik ve araştırma','Anı ve biyografi','Test ve sınav hazırlık']);
+const SOZ_G={'Deneme ve makale':['derleme','derlemenin','derlemeyi'],'Şiir ve derleme':['derleme','derlemenin','derlemeyi'],'Senaryo ve tiyatro':['eser','eserin','eseri'],'Masal, destan ve efsane':['eser','eserin','eseri'],'Çizgi roman ve karikatür':['eser','eserin','eseri'],'Rapor ve iş yazısı':['rapor','raporun','raporu'],'Haber ve röportaj':['yazı','yazının','yazıyı'],'Mizah ve hiciv':['yazı','yazının','yazıyı'],'Mektup, dilekçe ve başvuru':['yazı','yazının','yazıyı'],'Şarkı sözü':['şarkı','şarkının','şarkıyı'],'Konuşma ve sunum':['konuşma','konuşmanın','konuşmayı'],'Pazarlama ve web içeriği':['içerik','içeriğin','içeriği'],'Belge ve sertifika':['belge','belgenin','belgeyi'],'Kartlar':['kart seti','kart setinin','kart setini']};
+const sahneSoz=()=>G().hikaye||G().sahne===null?'sahne':'alt bölüm';
+const buyuk=t=>t[0].toLocaleUpperCase('tr-TR')+t.slice(1);
+function sozUyum(v){
+  const g=G(),w=SOZ_G[g.id];
+  v=v.replace(/Seri sonu \/ kapanış( fikri)?/g,'Kapanış$1').replace(/Seri haritası öner/g,buyuk(g.unit)+' planı öner');
+  if(!w)return v;
+  const [y,t,b]=w;
+  return v.replace(/Kitabın/g,buyuk(t)).replace(/kitabın/g,t).replace(/Kitabı(?![a-zçğıöşü])/g,buyuk(b)).replace(/Kitap geneli/g,buyuk(y)+' geneli')
+    .replace(/Kitap sekmesinde/g,(g.tabAd.kitap||'Kitap')+' sekmesinde').replace(/büyük bir kitap/g,'uzun bir metin').replace(/oluşan bir seri/g,'oluşan bir yazı dizisi')
+    .replace(/Önsöz \/ giriş notu/g,'Giriş notu').replace(/Önsöz/g,'Giriş').replace(/önsöz/g,'giriş yazısı');
+}
 const TERM_SKIP='textarea,select,option,script,style,.prose,.chip,.spill,.shead,.sovr,.cover,.sugbox,[data-keep],article.card header h3,.book h3,.cards2 header h3';
 function termMap(unit,sahne){
   const word={hikâye:unit,sahne:sahne===undefined?'alt bölüm':sahne},fr=(unit==='şiir')?'i':'ü';
@@ -1587,7 +1605,8 @@ function applyTerms(){
   const rep=termMap(g.unit,g.sahne),fix=t=>t.replace(TERM_RE,rep);
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];
   while(w.nextNode())nodes.push(w.currentNode);
-  nodes.forEach(n=>{const p=n.parentElement;if(!p||p.closest(TERM_SKIP))return;const v=n.nodeValue,nv=fix(v);if(nv!==v)n.nodeValue=nv});
+  nodes.forEach(n=>{const p=n.parentElement;if(!p||p.closest(TERM_SKIP))return;const v=n.nodeValue,nv=fix(sozUyum(v));if(nv!==v)n.nodeValue=nv});
+  root.querySelectorAll('option').forEach(o=>{if(o.textContent==='Kitap geneli'){o.value='Kitap geneli';o.textContent=sozUyum('Kitap geneli')}});
   root.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{if(e.closest(TERM_SKIP)&&e.tagName!=='TEXTAREA')return;['placeholder','aria-label'].forEach(a=>{const v=e.getAttribute(a);if(v){const nv=fix(v);if(nv!==v)e.setAttribute(a,nv)}})});
   /* sekme başlıkları (h2) türe özgü adlarla uyumlu olsun */
   const def=Object.fromEntries(TABS);
@@ -1611,11 +1630,40 @@ function isDone(t){
   switch(t){case 'onsoz':{const Cz=cikti(P);return !!((Cz.onsoz||Cz.kapanis)&&(!Cz.onsoz||(P.onsoz||'').trim())&&(!Cz.kapanis||(P.kapanis||'').trim()))}case 'gorsel':return (P.gorseller||[]).length>0;case 'coz':return !!P.analiz;case 'fikir':return !!(P.anaSoru&&P.okurTanim);case 'karakter':return P.karakterler.some(c=>c.ad);case 'tema':return !!P.tema.ana;
     case 'mekan':return P.mekanlar.length>0;case 'betimle':return !!(P.betimle.uslup||P.betimle.duyular.length||P.mekanlar.some(m=>m.betim)||P.karakterler.some(c=>c.gorunum));case 'kurgu':return P.hikayeler.some(s=>s.sahneler.length);case 'yaz':return P.hikayeler.some(s=>s.metin);case 'kitap':return !!P.onsoz}
 }
-const KIM={'Hikâye ve roman':['Kitap adı','Üst başlık / seri adı','Okur profili','Kitabın ana sorusu'],'Çocuk kitabı':['Kitap adı','Üst başlık / seri adı','Okur profili','Kitabın ana sorusu'],'Bilgi ve konu kitabı':['Kitap adı','Üst başlık / seri adı','Okur profili','Kitabın ana sorusu'],'Ders ve eğitim kitabı':['Kitap / ders adı','Ders ve sınıf düzeyi / seri','Öğrenci profili','Temel öğrenme sorusu'],'Akademik ve araştırma':['Çalışma başlığı','Dizi / seri adı','Okur ve hakem profili','Araştırma sorusu'],'Anı ve biyografi':['Kitap adı','Üst başlık / seri adı','Okur profili','Anlatının temel sorusu'],'Deneme ve makale':['Yazı / kitap adı','Köşe / dizi adı','Okur profili','Ana düşünce sorusu'],'Şiir ve derleme':['Şiir / kitap adı','Dizi / bölüm adı','Okur profili','Şiirin sorduğu soru'],'Senaryo ve tiyatro':['Eser adı','Dizi / seri adı','Hedef izleyici','Dramatik soru'],'Rapor ve iş yazısı':['Rapor / belge adı','Kurum / proje adı','Hedef okur (karar verici)','Raporun yanıtladığı soru'],'Haber ve röportaj':['Yazı başlığı','Yayın / sayfa adı','Okur kitlesi','Haberin temel sorusu'],'Mizah ve hiciv':['Yazı / köşe adı','Köşe / seri adı','Okur profili','Komik çıkış sorusu'],'Masal, destan ve efsane':['Eser adı','Seri / derleme adı','Dinleyici ve okur profili','Anlatının sorusu / ibreti'],'Şarkı sözü':['Şarkı / albüm adı','Albüm / proje adı','Dinleyici profili','Şarkının sorduğu soru'],'Mektup, dilekçe ve başvuru':['Yazının konusu / adı','Dosya / başvuru adı','Muhatap (makam ya da kişi)','Yazının amacı (ne isteniyor?)'],'Konuşma ve sunum':['Konuşma başlığı','Etkinlik / seri adı','Dinleyici profili','Konuşmanın ana sorusu'],'Pazarlama ve web içeriği':['İçerik başlığı','Marka / kampanya adı','Hedef kitle','Okurun sorunu ya da sorusu'],'Test ve sınav hazırlık':['Kitap / ders adı','Hedef sınav ve ders','Sınav adayı profili','Hedef sınav ve kazanım sorusu'],'Çizgi roman ve karikatür':['Eser adı','Seri adı','Okur profili','Hikâyenin ana sorusu'],'Belge ve sertifika':['Belge adı','Kurum / etkinlik adı','Belgeyi alacak kişi ya da grup','Belgenin amacı (neyi onaylıyor?)'],'Kartlar':['Kart seti / davetiye adı','Etkinlik / seri adı','Alıcı ya da oyuncu profili','Kartın amacı (ne duyuruluyor, öğretiliyor, oynatılıyor?)']};
+const KIM={'Hikâye ve roman':['Kitap adı','Üst başlık / seri adı','Okur profili','Kitabın ana sorusu'],'Çocuk kitabı':['Kitap adı','Üst başlık / seri adı','Okur profili','Kitabın ana sorusu'],'Bilgi ve konu kitabı':['Kitap adı','Üst başlık / seri adı','Okur profili','Kitabın ana sorusu'],'Ders ve eğitim kitabı':['Kitap / ders adı','Ders ve sınıf düzeyi','Öğrenci profili','Temel öğrenme sorusu'],'Akademik ve araştırma':['Çalışma başlığı','Yayın dizisi adı (varsa)','Okur ve hakem profili','Araştırma sorusu'],'Anı ve biyografi':['Kitap adı','Üst başlık / seri adı','Okur profili','Anlatının temel sorusu'],'Deneme ve makale':['Yazı / kitap adı','Köşe / dizi adı','Okur profili','Ana düşünce sorusu'],'Şiir ve derleme':['Şiir / kitap adı','Dizi / bölüm adı','Okur profili','Şiirin sorduğu soru'],'Senaryo ve tiyatro':['Eser adı','Dizi adı (varsa)','Hedef izleyici','Dramatik soru'],'Rapor ve iş yazısı':['Rapor / belge adı','Kurum / proje adı','Hedef okur (karar verici)','Raporun yanıtladığı soru'],'Haber ve röportaj':['Yazı başlığı','Yayın / sayfa adı','Okur kitlesi','Haberin temel sorusu'],'Mizah ve hiciv':['Yazı / köşe adı','Köşe adı','Okur profili','Komik çıkış sorusu'],'Masal, destan ve efsane':['Eser adı','Derleme adı','Dinleyici ve okur profili','Anlatının sorusu / ibreti'],'Şarkı sözü':['Şarkı / albüm adı','Albüm / proje adı','Dinleyici profili','Şarkının sorduğu soru'],'Mektup, dilekçe ve başvuru':['Yazının konusu / adı','Dosya / başvuru adı','Muhatap (makam ya da kişi)','Yazının amacı (ne isteniyor?)'],'Konuşma ve sunum':['Konuşma başlığı','Etkinlik adı','Dinleyici profili','Konuşmanın ana sorusu'],'Pazarlama ve web içeriği':['İçerik başlığı','Marka / kampanya adı','Hedef kitle','Okurun sorunu ya da sorusu'],'Test ve sınav hazırlık':['Kitap / ders adı','Hedef sınav ve ders','Sınav adayı profili','Hedef sınav ve kazanım sorusu'],'Çizgi roman ve karikatür':['Eser adı','Dizi adı (varsa)','Okur profili','Hikâyenin ana sorusu'],'Belge ve sertifika':['Belge adı','Kurum / etkinlik adı','Belgeyi alacak kişi ya da grup','Belgenin amacı (neyi onaylıyor?)'],'Kartlar':['Kart seti / davetiye adı','Etkinlik adı','Alıcı ya da oyuncu profili','Kartın amacı (ne duyuruluyor, öğretiliyor, oynatılıyor?)']};
 function kimlik(){const k=KIM[G().id]||KIM['Hikâye ve roman'];return {ad:k[0],ust:k[1],okur:k[2],soru:k[3]}}
 const ORN_C={};
 function turOrnek(id){if(!ORN_C[id]){try{ORN_C[id]=sampleFor(id)}catch(e){ORN_C[id]={}}}return ORN_C[id]}
+/* ---------- türün gerektirdiği bilgiler (p.ek): [anahtar, etiket, örnek, çok satır] ---------- */
+const EK_DAVET=[['sahip','Davet sahibi','[Ad Soyad]'],['tarih','Tarih','[Gün Ay Yıl]'],['saat','Saat','[Saat]'],['yer','Yer / adres','[Mekân Adı], [Şehir]'],['yanit','Yanıt / iletişim','[Telefon]']];
+const EK_G={
+ 'Akademik ve araştırma':[['ozet','Özet','Amaç, yöntem, bulgu ve sonuç; 150–250 kelime',1],['anahtar','Anahtar kelimeler','3–5 kavram, virgülle'],['kaynakca','Kaynakça','Gerçekten kullandığın kaynaklar; her satıra bir tane',1]],
+ 'Bilgi ve konu kitabı':[['kaynakca','Kaynakça','Yararlandığın gerçek kaynaklar; her satıra bir tane',1]],
+ 'Ders ve eğitim kitabı':[['sinif','Sınıf düzeyi','Örn. 9. sınıf'],['sure','Ders süresi','Örn. 2 ders saati'],['kaynakca','Kaynakça','Yararlandığın kaynaklar',1]],
+ 'Rapor ve iş yazısı':[['hazirlayan','Hazırlayan','[Ad Soyad], [Görev]'],['tarih','Rapor tarihi / dönemi','[Tarih aralığı]'],['kaynakca','Kaynaklar','Veri ve belge kaynakları; her satıra bir tane',1]],
+ 'Haber ve röportaj':[['nezaman','Olayın yeri ve zamanı','[Yer], [Tarih]'],['kaynakca','Kaynaklar','Kimden, nereden öğrendin? Her satıra bir tane',1],['dogrula','Doğrulanacaklar','Yayından önce kontrol edilecek bilgiler',1]],
+ 'Senaryo ve tiyatro':[['logline','Tek cümlelik özet (logline)','Kim, ne istiyor, önünde ne engel var?',1],['sure','Hedef süre','Örn. 8 dakika']],
+ 'Şiir ve derleme':[['olcu','Ölçü ve uyak','Örn. serbest; 11’li hece, abab']],
+ 'Şarkı sözü':[['olcu','Ölçü ve uyak','Örn. 8’li hece, aabb'],['tarz','Tempo ve müzik tarzı','Örn. yavaş, akustik']],
+ 'Konuşma ve sunum':[['sure','Süre','Örn. 3 dakika'],['ortam','Etkinlik, yer ve tarih','[Etkinlik], [Yer], [Tarih]']],
+ 'Pazarlama ve web içeriği':[['platform','Yayın yeri','Örn. blog, e-bülten, sosyal medya'],['anahtar','Anahtar kelimeler','virgülle'],['cagri','Harekete geçirici çağrı','Örn. Sipariş ver']],
+ 'Test ve sınav hazırlık':[['soru','Soru sayısı','Örn. 20'],['sure','Süre','Örn. 40 dakika'],['puan','Puanlama','Örn. her soru 5 puan']],
+ 'Belge ve sertifika':[['kurum','Veren kurum','[Kurum Adı]'],['alici','Belgeyi alan','[Ad Soyad]'],['tarih','Tarih','[Tarih]'],['imza','İmza yetkilileri','[Ad Soyad], [Unvan]; her satıra bir kişi',1],['no','Belge numarası','[Belge No]']],
+ 'Mektup, dilekçe ve başvuru':[['gonderen','Gönderen','[Ad Soyad], [Adres]'],['alici','Alıcı / makam','[Makam ya da kişi]'],['tarih','Yer ve tarih','[Yer], [Tarih]'],['konu','Konu','Tek satır'],['ekler','Ekler','Her satıra bir ek',1]],
+ 'Kartlar':[['adet','Kart sayısı','Örn. 8']]};
+function ekAlanlar(p){
+  p=p||P;const id=p.kitapTuru,t=String(p.tur||'');
+  if(id==='Kartlar'){if(/davetiye/i.test(t))return EK_DAVET;if(t==='Kartvizit metni')return [['ad','Ad Soyad','[Ad Soyad]'],['unvan','Unvan','[Unvan]'],['iletisim','İletişim','[Telefon], [E-posta]',1]];if(/Tebrik|Teşekkür|Taziye|Hediye/.test(t))return [['alici','Kime','[Ad Soyad]'],['gonderen','Kimden','[Ad Soyad]']];if(/Menü/.test(t))return [['ad','İşletme / tarif adı','[Ad]']]}
+  if(id==='Mektup, dilekçe ve başvuru'&&t==='Özgeçmiş (CV)')return [['ad','Ad Soyad','[Ad Soyad]'],['iletisim','İletişim','[Telefon], [E-posta]'],['egitim','Eğitim','Her satıra bir okul ve yıl',1],['deneyim','Deneyim','Her satıra bir iş ve yıl',1],['beceri','Beceriler ve diller','virgülle',1]];
+  return EK_G[id]||[];
+}
+function ekKart(){
+  const a=ekAlanlar();if(!a.length)return '';
+  return `<section class="card" id="ekkart"><h2>${esc(G().id==='Kartlar'?P.tur:G().id)} bilgileri</h2><p class="lead">Bu türün metninde bulunması gerekenler. Doldurduklarını yapay zekâ aynen kullanır; boş bıraktığını uydurmaz.</p><div class="grid">${a.map(([k,l,ph,r])=>fld(l,'ek.'+k,{ph,noai:true,rows:r?3:0,cls:r?'wide':''})).join('')}</div></section>`;
+}
+const OKUR_B={'Ders ve eğitim kitabı':['Öğrenci ve öğrenme hedefi','Öğrencinin'],'Senaryo ve tiyatro':['İzleyici ve dramatik soru','İzleyicinin'],'Rapor ve iş yazısı':['Hedef okur ve rapor sorusu'],'Mektup, dilekçe ve başvuru':['Muhatap ve amaç','Muhatabın'],'Konuşma ve sunum':['Dinleyici ve ana soru','Dinleyicinin'],'Şarkı sözü':['Dinleyici ve ana soru','Dinleyicinin'],'Pazarlama ve web içeriği':['Hedef kitle ve sorun','Hedef kitlenin'],'Test ve sınav hazırlık':['Aday ve hedef sınav','Adayın'],'Belge ve sertifika':['Alıcı ve amaç','Alıcının'],'Kartlar':['Alıcı ve amaç','Alıcının']};
 function fikirButun(){
+  const OB=OKUR_B[G().id]||[];
   const KM=kimlik(),GG=G(),OR=turOrnek(GG.id),ph=(v,x)=>v?'Örn. '+String(v).replace(/^Örnek:\s*/,'').slice(0,x||110):'';
   const nt=[];if(P.ornek)nt.push('Bu bir <b>örnek projedir</b>; düzenleyebilir ya da silebilirsin. Kendi yazın için <b>+ Yeni</b> ile boş proje aç.');
   if(aiState==='none')nt.push('Yapay zekâ bu görünümde bağlı değil; alanları elle doldurabilirsin. <b>Yaz</b> sekmesi istemi Claude\'a götürür ya da <a href="https://claude.ai/artifact/Fg8ovXWLLWSfrNDtQqKy71" target="_blank" rel="noopener">sayfayı Claude içinde aç</a>.');
@@ -1623,8 +1671,9 @@ function fikirButun(){
   <section class="card"><h2>Proje</h2><p class="lead">${esc(GG.id)} için adı ve türü. Bu bilgiler her ${GG.unit==='hikâye'?'hikâyenin':'bölümün'} yazımına eşlik eder.</p>
   <div class="grid">${fld('Proje adı','ad',{ph:ph(OR.ad)})}${fld('Tür','tur',{opts:GG.tur})}${fld(KM.ust,'ustBaslik',{ph:ph(OR.ustBaslik)})}${fld(KM.ad,'kitapAdi',{ph:ph(OR.kitapAdi)})}</div></section>
   ${raporSabKart()}
-  <section class="card"><h2>Okur ve ana soru</h2><div class="grid">
-  ${fld('Okurun yaş grubu','okurYas',{opts:GG.opts.okurYas||YASLAR})}
+  ${ekKart()}
+  <section class="card"><h2>${OB[0]||'Okur ve ana soru'}</h2><div class="grid">
+  ${fld((OB[1]||'Okurun')+' yaş grubu','okurYas',{opts:GG.opts.okurYas||YASLAR})}
   ${fld(KM.okur,'okurTanim',{rows:3,cls:'wide',ph:ph(OR.okurTanim,160)||'Kim? Neyi sever, neyi merak eder, neyi bilmez?'})}
   ${fld(KM.soru,'anaSoru',{rows:2,cls:'wide',ph:ph(OR.anaSoru,140)||'Yazı tek bir soruya yanıt arıyorsa, o soru nedir?'})}</div></section>
   <section class="card"><h2>Yazım üslubu</h2><p class="lead">Yapay zekâ metni nasıl yazsın? Ton, ${ANLATICI_G.has(GG.id)?'bakış, ':''}dil düzeyi ve uzunluk.</p><div class="grid">
@@ -1645,7 +1694,7 @@ function karakterButun(){
   ${cards?`<div class="cards2">${cards}</div>`:'<div class="card empty">Henüz karakter yok. Elle ekle ya da yapay zekâdan öneri iste.</div>'}`;
 }
 function temaButun(){
-  return `<section class="card"><h2>Tema</h2><p class="lead">Ana temayı, okura verilecek mesajı ve hikâyelerde tekrar edecek motifleri belirle.</p><div class="grid">
+  return `<section class="card"><h2>Tema</h2><p class="lead">${G().hikaye?'Ana temayı, okura verilecek mesajı ve hikâyelerde tekrar edecek motifleri belirle.':['ana','mesaj','alt','motifler'].map(k=>G().fl['tema.'+k]).filter(Boolean).join(', ')+' bilgilerini gir.'}</p><div class="grid">
   ${fld('Ana tema','tema.ana',{ph:'Örn. Ölçerek ve kanıtla düşünmek',cls:'wide'})}
   ${fld('Öğretici ilke / mesaj','tema.mesaj',{rows:2,cls:'wide'})}
   ${tags('tema.alt','Alt temalar','Örn. Merak, dostluk, hata yapma cesareti')}
@@ -1749,7 +1798,7 @@ function yazButun(){
   if(!L.length)return noStory();
   const bos=L.filter(h=>!(h.metin||'').trim()).length;
   const ozet=L.map((h,i)=>{const n=h.sahneler.length,w=words(h.metin),st=w?(n&&h.sonrakiSahne<n?'Taslak':'Yazıldı'):'Boş';
-    return `<div class="sovr"><span class="sn">${i+1}</span><div><b>${esc(h.baslik||bosAd())}</b><br><small>${st} · ${w} kelime · sahne ${Math.min(h.sonrakiSahne,n)}/${n}</small></div><button class="btn sm" data-act="lv-open" data-t="yaz" data-id="${h.id}">Yaz</button></div>`}).join('');
+    return `<div class="sovr"><span class="sn">${i+1}</span><div><b>${esc(h.baslik||bosAd())}</b><br><small>${st} · ${w} kelime · ${sahneSoz()} ${Math.min(h.sonrakiSahne,n)}/${n}</small></div><button class="btn sm" data-act="lv-open" data-t="yaz" data-id="${h.id}">Yaz</button></div>`}).join('');
   const kitap=L.map((h,i)=>{
     if(YM==='duzenle')return `<article class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${i+1}. ${esc(h.baslik||bosAd())}</h3><small>${words(h.metin)} kelime</small></div><textarea class="bk" data-b="hikayeler.${i}.metin" rows="${Math.max(6,Math.min(28,Math.ceil((h.metin||'').length/90)+3))}" placeholder="Bu hikâye henüz yazılmadı. Buraya yazabilir ya da yapay zekâya yazdırabilirsin.">${esc(h.metin)}</textarea></article>`;
     return `<article class="card book"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${i+1}. ${esc(h.baslik||bosAd())}</h3><span class="row"><small>${words(h.metin)} kelime</small><button class="btn sm" data-act="lv-open" data-t="yaz" data-id="${h.id}">Düzenle</button></span></div>
@@ -1778,11 +1827,11 @@ function storySahne(s){
 }
 function kurguButun(){
   const s=curStory();
-  const list=P.hikayeler.map((x,i)=>`<button class="item" data-act="story-sel" data-id="${x.id}" aria-pressed="${x===s}">${i+1}. ${esc(x.baslik||bosAd())}<small>${x.sahneler.length} sahne${x.metin?' · '+words(x.metin)+' kelime':''}</small></button>`).join('');
+  const list=P.hikayeler.map((x,i)=>`<button class="item" data-act="story-sel" data-id="${x.id}" aria-pressed="${x===s}">${i+1}. ${esc(x.baslik||bosAd())}<small>${x.sahneler.length} ${sahneSoz()}${x.metin?' · '+words(x.metin)+' kelime':''}</small></button>`).join('');
   return `<section class="card"><h2>${S_('Genel kurgu','Genel plan')}</h2><p class="lead">${S_('Kitabın tamamını yöneten çatışma, doruk ve çözüm.','Bütün metni yöneten ana noktalar.')} Yapay zekâ bunları her hikâyede göz önünde tutar.</p><div class="grid">
   ${fld('Anlatı yapısı','kurgu.yapi',{opts:YAPILAR,cls:'wide'})}${fld('Ana çatışma','kurgu.catisma',{rows:2})}${fld('Doruk (en gergin an)','kurgu.doruk',{rows:2})}${fld('Çözüm','kurgu.cozum',{rows:2})}${fld('Seri sonu / kapanış fikri','kurgu.sonSoru',{rows:2})}</div></section>
   <section class="card"><h2>Hikâyeler</h2><div class="row" style="margin-bottom:14px"><button class="btn primary" data-act="story-add">+ Hikâye ekle</button>${aiBtn('series-ai','Seri haritası öner')}<label class="row" style="font-size:13px">Hikâye sayısı <input id="nSeri" type="number" min="2" max="12" value="5" style="width:64px"></label></div>
-  ${P.hikayeler.length?P.hikayeler.map((x,i)=>`<div class="sovr"><span class="sn">${i+1}</span><div><b>${esc(x.baslik||bosAd())}</b><br><small>${esc(x.anahtarFikir||'')}</small><br><small>${x.sahneler.length} sahne${x.metin?' · '+words(x.metin)+' kelime':''}</small></div><button class="btn sm" data-act="lv-open" data-t="kurgu" data-id="${x.id}">Aç</button></div>`).join(''):'<div class="empty">Henüz hikâye yok. Elle ekle ya da seri haritası iste.</div>'}</section>`;
+  ${P.hikayeler.length?P.hikayeler.map((x,i)=>`<div class="sovr"><span class="sn">${i+1}</span><div><b>${esc(x.baslik||bosAd())}</b><br><small>${esc(x.anahtarFikir||'')}</small><br><small>${x.sahneler.length} ${sahneSoz()}${x.metin?' · '+words(x.metin)+' kelime':''}</small></div><button class="btn sm" data-act="lv-open" data-t="kurgu" data-id="${x.id}">Aç</button></div>`).join(''):'<div class="empty">Henüz hikâye yok. Elle ekle ya da seri haritası iste.</div>'}</section>`;
 }
 let toolsOpen=false;
 let guideOpen=true;
@@ -1842,8 +1891,8 @@ const CIKTI_SAB={
  'Mektup, dilekçe ve başvuru':[['Resmî yazı (A4 dikey)',{yon:'Dikey',boyut:'A4',hiza:'Sol',yazi:'Normal'}],['Kişisel mektup (A5 dikey)',{yon:'Dikey',boyut:'A5',hiza:'Sol',yazi:'Normal'}]],
  'Şarkı sözü':[['Söz sayfası (A5)',{yon:'Dikey',boyut:'A5',yazi:'Büyük'}],['A4 dikey',{yon:'Dikey',boyut:'A4',yazi:'Büyük'}]],
  'Haber ve röportaj':[['Yazı (A4 dikey)',{yon:'Dikey',boyut:'A4'}],['A4 yatay',{yon:'Yatay',boyut:'A4'}]]};
-const KITAP_AD={'Belge ve sertifika':'Belge çıktısı','Kartlar':'Kart çıktısı','Mektup, dilekçe ve başvuru':'Yazı çıktısı','Şarkı sözü':'Şarkı çıktısı','Konuşma ve sunum':'Metin çıktısı','Pazarlama ve web içeriği':'İçerik çıktısı','Haber ve röportaj':'Yayın çıktısı','Mizah ve hiciv':'Yayın çıktısı','Rapor ve iş yazısı':'Rapor çıktısı','Senaryo ve tiyatro':'Senaryo çıktısı'};
-GENRES.forEach(g=>{if(g.id==='Rapor ve iş yazısı')g.tabAd=Object.assign({},g.tabAd,{onsoz:'Giriş ve kapanış'})});
+const KITAP_AD={'Belge ve sertifika':'Belge çıktısı','Kartlar':'Kart çıktısı','Mektup, dilekçe ve başvuru':'Yazı çıktısı','Şarkı sözü':'Şarkı çıktısı','Konuşma ve sunum':'Metin çıktısı','Pazarlama ve web içeriği':'İçerik çıktısı','Haber ve röportaj':'Yayın çıktısı','Mizah ve hiciv':'Yayın çıktısı','Rapor ve iş yazısı':'Rapor çıktısı','Senaryo ve tiyatro':'Senaryo çıktısı','Test ve sınav hazırlık':'Materyal çıktısı','Çizgi roman ve karikatür':'Çizgi roman çıktısı','Masal, destan ve efsane':'Eser çıktısı'};
+GENRES.forEach(g=>{if(!KITAP_G.has(g.id))g.tabAd=Object.assign({},g.tabAd,{onsoz:'Giriş ve kapanış'})});
 GENRES.forEach(g=>{if(KITAP_AD[g.id])g.tabAd=Object.assign({},g.tabAd,{kitap:KITAP_AD[g.id]})});
 const cikti=p=>{p=p||P;const c=Object.assign({},CIKTI_K,CIKTI_V[p.kitapTuru]||{},p.cikti||{});const t=p.belgeTasarim;if(!p.cikti&&p.kitapTuru==='Belge ve sertifika'&&t&&t.yon&&t.yon!=='Otomatik')c.yon=t.yon;return c};
 const ciktiBoyut=C=>{const b=CIKTI_BOYUT[C.boyut]||CIKTI_BOYUT.Kitap;return C.yon==='Yatay'?{w:b[1],h:b[0]}:{w:b[0],h:b[1]}};
@@ -2234,16 +2283,19 @@ function bookMd(skipCover){
   o.push('# '+t+'\n')}
   const st=P.hikayeler.filter(s=>s.metin&&s.metin.trim());
   if(C.icindekiler){o.push('## İçindekiler\n');
-  if(C.onsoz&&P.onsoz)o.push('- Önsöz');
+  if(C.onsoz&&P.onsoz)o.push('- '+(KITAP_G.has(P.kitapTuru)?'Önsöz':'Giriş'));
   if(C.kapak&&P.karakterler.some(c=>c.ad))o.push('- Karakterler');
   st.forEach((s,i)=>o.push(`${i+1}. ${s.baslik}`));
   if(C.kapanis&&P.kapanis)o.push('- Kapanış');
   o.push('')}
-  if(C.onsoz&&P.onsoz)o.push('## Önsöz\n\n'+P.onsoz.trim()+'\n');
+  if(C.onsoz&&P.onsoz)o.push('## '+(KITAP_G.has(P.kitapTuru)?'Önsöz':'Giriş')+'\n\n'+P.onsoz.trim()+'\n');
+  const ekv=k=>ekAlanlar().some(a=>a[0]===k)?String((P.ek||{})[k]||'').trim():'';
+  if(P.kitapTuru==='Akademik ve araştırma'){if(ekv('ozet'))o.push('## Özet\n\n'+ekv('ozet')+'\n');if(ekv('anahtar'))o.push('**Anahtar kelimeler:** '+ekv('anahtar')+'\n')}
   const ch=P.karakterler.filter(c=>c.ad);
   if(C.kapak&&ch.length){o.push('## Karakterler\n');ch.forEach(c=>o.push(`- **${c.ad}** (${c.rol}): ${[c.odak,c.imza?'“'+c.imza+'”':'',c.hikayedeRol].filter(Boolean).join(' — ')}`));o.push('')}
   st.forEach((s,i)=>{if(C.oge&&!C.baslik&&(i>0||o.length))o.push('[[sayfa]]\n');o.push((C.baslik?'## '+s.baslik+'\n\n':'')+metinGorselli(P,s).replace(/^#{1,3}(?=\s)/gm,'###')+'\n')});
   if(C.kapanis&&P.kapanis){if(C.oge&&!C.baslik)o.push('[[sayfa]]\n');o.push('## Kapanış\n\n'+P.kapanis.trim()+'\n')}
+  if(ekv('kaynakca'))o.push('## '+ekAlanlar().find(a=>a[0]==='kaynakca')[1]+'\n\n'+ekv('kaynakca').split('\n').filter(x=>x.trim()).map(x=>'- '+x.trim()).join('\n')+'\n');
   const r=o.join('\n');
   if(skipCover&&C.kapak)return r.split('\n').slice(P.ustBaslik?4:2).join('\n');
   return r;
