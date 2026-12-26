@@ -729,10 +729,10 @@ function sampleFor0(id){
     onsoz:'Bu belgeler okul içi örnek şablondur; kurum, ad ve tarihler yer tutucudur. Resmî belge yerine geçmez; kendi kurumunun biçimini ve yetkili imzasını kullan.',
     hikayeler:[hk('Başarı Belgesi','Proje yarışmasında derece alan öğrenci için belge metni.','Belgede hangi simge yer alsın?',
       [['Başlık','Belgenin adı.'],['Onay','Başarıyı onaylayan cümle.'],['İmza','Tarih ve yetkili.']],
-      '::: Belge — Başarı Belgesi\nKurum: Atatürk Ortaokulu Fen Kulübü\nHitap: Sevgili Öğrencimiz\nAd: Elif Yılmaz\nMetin: Fen kulübü proje çalışmalarındaki üstün başarın ve gayretin dolayısıyla bu belgeyi almaya hak kazandın. Başarılarının devamını dileriz.\nİmza 1: Ayşe Demir | Kulüp Danışmanı\nİmza 2: Mehmet Kaya | Okul Müdürü\nTarih: 12 Haziran 2026\nMühür: Altın madalya\nStil: Klasik süslü\nRenk: Bordo'),
+      '::: Belge — Başarı Belgesi\nKurum: [Okul Adı] Fen Kulübü\nHitap: Sevgili Öğrencimiz\nAd: [Ad Soyad]\nMetin: Fen kulübü proje çalışmalarındaki üstün başarın ve gayretin dolayısıyla bu belgeyi almaya hak kazandın. Başarılarının devamını dileriz.\nİmza 1: [Ad Soyad] | Kulüp Danışmanı\nİmza 2: [Ad Soyad] | Okul Müdürü\nTarih: 12 Haziran 2026\nMühür: Altın madalya\nStil: Klasik süslü\nRenk: Bordo'),
       hk('Katılım Belgesi','Kulüp atölyesine katılan öğrenci için belge metni.','',
       [['Başlık','Belgenin adı.'],['Onay','Katılımı onaylayan cümle.'],['İmza','Tarih ve yetkili.']],
-      '::: Belge — Katılım Sertifikası\nKurum: Atatürk Ortaokulu Fen Kulübü\nAlt: Belge Sahibi\nAd: Can Pekmezci\nMetin: Fen kulübü tarafından düzenlenen Mikroskop Atölyesi’ne katılarak eğitimi başarıyla tamamlamıştır.\nİmza 1: Ayşe Demir | Kulüp Danışmanı\nİmza 2: Mehmet Kaya | Okul Müdürü\nTarih: 12 Haziran 2026\nMühür: Rozet\nStil: Zarif altın\nRenk: Lacivert')]}))
+      '::: Belge — Katılım Sertifikası\nKurum: [Okul Adı] Fen Kulübü\nAlt: Belge Sahibi\nAd: [Ad Soyad]\nMetin: Fen kulübü tarafından düzenlenen Mikroskop Atölyesi’ne katılarak eğitimi başarıyla tamamlamıştır.\nİmza 1: [Ad Soyad] | Kulüp Danışmanı\nİmza 2: [Ad Soyad] | Okul Müdürü\nTarih: 12 Haziran 2026\nMühür: Rozet\nStil: Zarif altın\nRenk: Lacivert')]}))
   };
   return (P_[id]||(()=>sampleProject()))();
 }
@@ -950,9 +950,9 @@ function zengin(q,id){
 }
 
 const ORNEK_SURUM=16;
-function sampleFor(id){const q=zengin(sampleFor0(id),id);q.ornekSurum=ORNEK_SURUM;return q}
+function sampleFor(id){const q=turUyum(zengin(sampleFor0(id),id));q.ornekSurum=ORNEK_SURUM;return q}
 function load(){
-  try{const raw=localStorage.getItem(LS_KEY);if(raw){const o=JSON.parse(raw);if(o&&Array.isArray(o.projects)&&o.projects.length){store={projects:o.projects.map(norm),active:o.active};}}}catch(e){storageOK=false;}
+  try{const raw=localStorage.getItem(LS_KEY);if(raw){const o=JSON.parse(raw);if(o&&Array.isArray(o.projects)&&o.projects.length){store={projects:o.projects.map(norm).map(turUyum),active:o.active};}}}catch(e){storageOK=false;}
   if(!store.projects.length){store.projects=[sampleFor(GENRES[0].id)];}
   P=store.projects.find(p=>p.id===store.active)||store.projects[0];store.active=P.id;selStory=(P.hikayeler[0]||{}).id||null;
 }
@@ -1049,54 +1049,56 @@ function betimBlock(p){
   if(b.deneyKisa)L.push('- Deney ve veri sahnelerinde betimlemeyi kısa tut; açıklama ve ölçüm öne çıksın.');
   return L}
 function bible(){
-  const p=P,L=[],add=x=>{if(x)L.push(x)};
+  const p=P,L=[],add=x=>{if(x)L.push(x)},g=G(),k0=kimlik(),h=!!g.hikaye,fl=(a,b)=>g.fl[a]||b;
   add(genNote().trim());
-  add(kv('Kitap',p.kitapAdi||p.ad));add(kv('Seri',p.ustBaslik));
-  add(`Tür: ${p.tur} | Ton: ${p.ton} | Anlatıcı: ${p.bakis} | Zaman kipi: ${p.kip} | Dil düzeyi: ${p.dilSeviyesi}`);
-  add(kv('Okur yaş grubu',p.okurYas));add(kv('Okur profili',p.okurTanim));add(kv('Kitabın ana sorusu',p.anaSoru));
-  add(kv('Ana tema',p.tema.ana));add(kv('Öğretici ilke / mesaj',p.tema.mesaj));
-  if(p.tema.alt.length)add('Alt temalar: '+p.tema.alt.join(', '));
-  if(p.tema.motifler.length)add('Motifler / semboller: '+p.tema.motifler.join(', '));
+  add(kv(h?'Kitap':k0.ad,p.kitapAdi||p.ad));add(kv(h?'Seri':k0.ust,p.ustBaslik));
+  add([`Tür: ${p.tur}`,`Ton: ${p.ton}`,ANLATICI_G.has(g.id)&&`Anlatıcı: ${p.bakis}`,ANLATICI_G.has(g.id)&&`Zaman kipi: ${p.kip}`,`Dil düzeyi: ${p.dilSeviyesi}`].filter(Boolean).join(' | '));
+  add(kv('Okur yaş grubu',p.okurYas));add(kv(h?'Okur profili':k0.okur,p.okurTanim));add(kv(h?'Kitabın ana sorusu':k0.soru,p.anaSoru));
+  add(kv(fl('tema.ana','Ana tema'),p.tema.ana));add(kv(fl('tema.mesaj','Öğretici ilke / mesaj'),p.tema.mesaj));
+  if(p.tema.alt.length)add(fl('tema.alt','Alt temalar')+': '+p.tema.alt.join(', '));
+  if(p.tema.motifler.length)add(fl('tema.motifler','Motifler / semboller')+': '+p.tema.motifler.join(', '));
+  const sahneli=!g.tabs||g.tabs.includes('mekan'),betimli=!g.tabs||g.tabs.includes('betimle');
   add(kv('Dönem / zaman',p.donem));add(kv('Mevsim, hava, atmosfer',p.atmosfer));
-  if(p.mekanlar.length){L.push('\nMEKÂNLAR:');p.mekanlar.forEach(m=>L.push(`- ${m.ad}: ${m.aciklama||''}${m.duyu?' (duyular: '+m.duyu+')':''}${m.betim?' [betimleme: '+m.betim+']':''}`))}
-  if(p.karakterler.length){L.push('\nKARAKTERLER:');p.karakterler.forEach(c=>L.push(`- ${c.ad} [${c.rol}${c.yas?', '+c.yas:''}] `+[kv('odak',c.odak),kv('kusur',c.kusur),kv('istek/korku',c.istekKorku),kv('imza cümlesi',c.imza),kv('konuşma tarzı',c.konusma),kv('görünüm/eşya',c.gorunum),kv('hikâyedeki rolü',c.hikayedeRol)].filter(Boolean).join(' | ')))}
-  L.push(...betimBlock(p));
-  const k=p.kurgu;const kl=[kv('Anlatı yapısı',k.yapi),kv('Ana çatışma',k.catisma),kv('Doruk',k.doruk),kv('Çözüm',k.cozum),kv('Seri sonu fikri',k.sonSoru)].filter(Boolean);
-  if(kl.length){L.push('\nGENEL KURGU:');kl.forEach(x=>L.push('- '+x))}
+  if(sahneli&&p.mekanlar.length){L.push('\nMEKÂNLAR:');p.mekanlar.forEach(m=>L.push(`- ${m.ad}: ${m.aciklama||''}${m.duyu?' (duyular: '+m.duyu+')':''}${m.betim?' [betimleme: '+m.betim+']':''}`))}
+  if(sahneli&&p.karakterler.length){L.push('\nKARAKTERLER:');p.karakterler.forEach(c=>L.push(tb(`- ${c.ad} [${c.rol}${c.yas?', '+c.yas:''}] `)+[kv('odak',c.odak),kv('kusur',c.kusur),kv('istek/korku',c.istekKorku),kv('imza cümlesi',c.imza),kv('konuşma tarzı',c.konusma),kv('görünüm/eşya',c.gorunum),kv(tb('hikâyedeki rolü'),c.hikayedeRol)].filter(Boolean).join(' | ')))}
+  if(betimli){const bl=betimBlock(p);L.push(...(h&&p.sablon?bl:bl.filter(x=>!x.startsWith('- Deney'))))}
+  const k=p.kurgu;const kl=[kv('Anlatı yapısı',k.yapi),kv(fl('kurgu.catisma','Ana çatışma'),k.catisma),kv(fl('kurgu.doruk','Doruk'),k.doruk),kv(fl('kurgu.cozum','Çözüm'),k.cozum),kv(fl('kurgu.sonSoru','Seri sonu fikri'),k.sonSoru)].filter(Boolean);
+  if(kl.length){L.push(h?'\nGENEL KURGU:':'\nGENEL PLAN:');kl.forEach(x=>L.push('- '+x))}
   return L.join('\n');
 }
 function names(ids,list){return ids.map(i=>(list.find(x=>x.id===i)||{}).ad).filter(Boolean)}
 function prevBlock(s){
   const i=storyIdx(s),prev=P.hikayeler.slice(0,i).filter(x=>x.ozet||x.anahtarFikir);
   if(!prev.length)return '';
-  return 'ÖNCEKİ HİKÂYELER (süreklilik için; bunlara uygun davran, tekrar anlatma):\n'+prev.map((x,j)=>`${j+1}. ${x.baslik}: ${x.ozet||x.anahtarFikir}`).join('\n')+'\n\n';
+  return S_('ÖNCEKİ HİKÂYELER','ÖNCEKİ BÖLÜMLER')+' (süreklilik için; bunlara uygun davran, tekrar anlatma):\n'+prev.map((x,j)=>`${j+1}. ${x.baslik}: ${x.ozet||x.anahtarFikir}`).join('\n')+'\n\n';
 }
 function storyBrief(s){
   const L=[S_('BU HİKÂYE:','BU METİN (bölüm):'),`Başlık: ${s.baslik}`];
   {const t=sabAktif(),b=t&&sabBolum(t,s);if(b)L.push(`Rapor bölümü: ${b.ad} — ${b.ipucu}${b.min?` Uzunluk sınırı: ${b.min}–${b.max} kelime.`:''}`)}
   if(s.anahtarFikir)L.push('Anahtar Fikir: '+s.anahtarFikir);
   const kn=names(s.karakterIds,P.karakterler),mn=names(s.mekanIds,P.mekanlar);
-  if(kn.length)L.push('Hikâyede yer alan karakterler: '+kn.join(', '));
-  if(mn.length)L.push('Hikâyenin geçtiği mekânlar: '+mn.join(', '));
-  if(s.okurNot)L.push('Bu hikâyeye özel okur / ton notu: '+s.okurNot);
-  const tm=s.tema;if(tm.ana||tm.mesaj||tm.alt.length)L.push('Bu hikâyenin teması: '+[tm.ana,tm.mesaj,tm.alt.length?'alt temalar: '+tm.alt.join(', '):''].filter(Boolean).join(' | '));
-  const kg=s.kurgu;if(kg.catisma||kg.doruk||kg.cozum)L.push('Bu hikâyenin kurgusu: '+[kg.catisma&&'çatışma: '+kg.catisma,kg.doruk&&'doruk: '+kg.doruk,kg.cozum&&'çözüm: '+kg.cozum].filter(Boolean).join(' | '));
-  const kno=P.karakterler.filter(c=>s.karakterIds.includes(c.id)&&s.karakterNot[c.id]).map(c=>`${c.ad}: ${s.karakterNot[c.id]}`);if(kno.length)L.push('Karakterlerin bu hikâyedeki işlevi: '+kno.join(' ; '));
+  if(kn.length)L.push(tb('Hikâyede yer alan karakterler: ')+kn.join(', '));
+  if(mn.length)L.push(tb('Hikâyenin geçtiği mekânlar: ')+mn.join(', '));
+  if(s.okurNot)L.push(tb('Bu hikâyeye özel okur / ton notu: ')+s.okurNot);
+  const tm=s.tema;if(tm.ana||tm.mesaj||tm.alt.length)L.push(tb('Bu hikâyenin teması: ')+[tm.ana,tm.mesaj,tm.alt.length?'alt temalar: '+tm.alt.join(', '):''].filter(Boolean).join(' | '));
+  const kg=s.kurgu;if(kg.catisma||kg.doruk||kg.cozum)L.push(tb('Bu hikâyenin kurgusu: ')+[kg.catisma&&'çatışma: '+kg.catisma,kg.doruk&&'doruk: '+kg.doruk,kg.cozum&&'çözüm: '+kg.cozum].filter(Boolean).join(' | '));
+  const kno=P.karakterler.filter(c=>s.karakterIds.includes(c.id)&&s.karakterNot[c.id]).map(c=>`${c.ad}: ${s.karakterNot[c.id]}`);if(kno.length)L.push(tb('Karakterlerin bu hikâyedeki işlevi: ')+kno.join(' ; '));
   if(s.mekanNot)L.push('Mekân notu: '+s.mekanNot);
   {const bt=s.betimle,ov=bt.duzey&&bt.duzey!=='Kitap geneli'?bt.duzey:'';
    if(ov)L.push(`Bu hikâyenin betimleme düzeyi: ${ov}. ${BETIM_TALIMAT[ov]||''}`);
-   if(bt.duyular.length)L.push('Bu hikâyede öne çıkacak duyular: '+bt.duyular.join(', '));
+   if(bt.duyular.length)L.push(tb('Bu hikâyede öne çıkacak duyular: ')+bt.duyular.join(', '));
    if(bt.acilis)L.push('Açılış betimlemesi: '+bt.acilis);
    if(bt.imge)L.push('Öne çıkacak ayrıntı / imge: '+bt.imge);
    if(bt.not)L.push('Betimleme notu: '+bt.not)}
   if(s.notlar)L.push('Yazarın notları: '+s.notlar);
-  if(s.soru)L.push('Hikâyenin sonunda sonraki hikâyeye bırakılacak soru: '+s.soru);
-  if(s.sahneler.length){L.push('Sahne planı:');s.sahneler.forEach((x,i)=>L.push(`${i+1}. ${x.baslik}${x.mekan?' ['+x.mekan+']':''}: ${x.ozet}`))}
+  if(s.soru)L.push(tb('Hikâyenin sonunda sonraki hikâyeye bırakılacak soru: ')+s.soru);
+  if(s.sahneler.length){L.push(tb('Sahne planı:'));s.sahneler.forEach((x,i)=>L.push(`${i+1}. ${x.baslik}${x.mekan?' ['+x.mekan+']':''}: ${x.ozet}`))}
   return L.join('\n');
 }
 function formatSpec(s){
   const b=s.bolumler,w=P.hedefKelime;
-  {const y=yb();if(y)return `BİÇİM (${G().id}): ${y.fmt}\nUzunluk: yaklaşık ${w} kelime${G().id==='Şiir ve derleme'?' (dize sayısını buna göre seç)':''}.`}
+  {const y=yb();if(y)return `BİÇİM (${G().id} — ${P.tur}): ${y.fmt}\nUzunluk: yaklaşık ${w} kelime${G().id==='Şiir ve derleme'?' (dize sayısını buna göre seç)':''}.`}
+  if(!P.sablon&&altF())return `BİÇİM (${P.tur}): ${altF().f} Uzunluk yaklaşık ${altF().w||w} kelime.`;
   if(!P.sablon)return `BİÇİM: Serbest anlatı. Sahneler arasında gerekirse tek satırda “* * *” kullan. Başlık ekleme. Anlatı yaklaşık ${w} kelime olsun.`;
   const L=['BİÇİM (Markdown, şu sırayla):',
     'Anahtar Fikir: <hikâyenin ana mesajı tek cümle>   ← ilk satır, tam olarak bu biçimde',
@@ -1128,10 +1130,68 @@ const YB={
  'Pazarlama ve web içeriği':{rol:'içerik yazarı',w:250,fmt:'Çarpıcı başlık, alt başlık, fayda odaklı kısa paragraflar ya da maddeler, tek ve net bir harekete çağrı. Abartılı vaat ve uydurma istatistik yok.'},
  'Test ve sınav hazırlık':{rol:'sınav soru yazarı',w:300,fmt:'Numaralı sorular, her sorunun A–E şıkları (tek doğru), metnin sonunda "Cevap anahtarı" ve her soru için bir–iki cümlelik çözüm. Konu anlatımı kısa tutulur. Hikâye dili yok.'},
  'Çizgi roman ve karikatür':{rol:'çizgi roman senaristi',w:150,fmt:'SAYFA 1 / KARE 1 biçimi: ÇİZİM: (kısa sahne tarifi), ardından balonlar ("KARAKTER: söz") ve gerekirse ANLATIM kutusu. Kare başına en çok iki balon; roman gibi anlatı yok.'},
- 'Belge ve sertifika':{rol:'belge metni yazarı',w:100,fmt:'ÇOK KISA ve ALAN ALAN: her belgeyi şu blok biçiminde yaz (başka düzyazı yok):\n::: Belge — Mezuniyet Belgesi\nKurum: Altınbaş Anadolu Lisesi\nHitap: Sevgili Öğrencimiz\nAd: [Ad Soyad]\nMetin: Eğitim ve öğretim sürecini başarıyla tamamladığın için bu belgeyi almaya hak kazandın. Başarılarının devamını dileriz.\nİmza 1: [Ad Soyad] | Okul Müdürü\nİmza 2: [Ad Soyad] | Sınıf Öğretmeni\nTarih: [Tarih]\nMühür: 2025\nİstersen Stil: (Klasik süslü / Zarif altın / Sade çizgi / Resmî desen / Çocuk renkli), Renk: (Bordo / Lacivert / Altın / Yeşil / Mavi / Kahverengi), Yön: (Yatay / Dikey) satırlarını da ekle; çocuk ve ilkokul belgeleri için Çocuk renkli, resmî belgeler için Klasik süslü ya da Sade çizgi seç. Her belge ayrı blok, bloklar arasında boş satır. Metin en çok 2–3 cümle. Bilinmeyen alanlar [köşeli parantez]. Hikâye anlatımı yok.'},
+ 'Belge ve sertifika':{rol:'belge metni yazarı',w:100,fmt:'ÇOK KISA ve ALAN ALAN: her belgeyi şu blok biçiminde yaz (başka düzyazı yok):\n::: Belge — Mezuniyet Belgesi\nKurum: [Okul Adı]\nHitap: Sevgili Öğrencimiz\nAd: [Ad Soyad]\nMetin: Eğitim ve öğretim sürecini başarıyla tamamladığın için bu belgeyi almaya hak kazandın. Başarılarının devamını dileriz.\nİmza 1: [Ad Soyad] | Okul Müdürü\nİmza 2: [Ad Soyad] | Sınıf Öğretmeni\nTarih: [Tarih]\nMühür: 2025\nİstersen Stil: (Klasik süslü / Zarif altın / Sade çizgi / Resmî desen / Çocuk renkli), Renk: (Bordo / Lacivert / Altın / Yeşil / Mavi / Kahverengi), Yön: (Yatay / Dikey) satırlarını da ekle; çocuk ve ilkokul belgeleri için Çocuk renkli, resmî belgeler için Klasik süslü ya da Sade çizgi seç. Her belge ayrı blok, bloklar arasında boş satır. Metin en çok 2–3 cümle. Bilinmeyen alanlar [köşeli parantez]. Hikâye anlatımı yok.'},
  'Kartlar':{rol:'kart ve davetiye yazarı',w:120,fmt:'Bilgi, çalışma ve oyun kartları: her kart "::: Etiket — Başlık" satırıyla başlar, altında 1–4 kısa satır; kartlar arasında boş satır; kart başına tek fikir. DAVETİYE (düğün, nişan, kına, doğum günü, kermes, toplantı) için tasarımlı sayfa biçimi: "::: Davetiye — Başlık" satırı, sonra alanlar: Kurum:, Ad: (örn. Defne & Kerem), Alt: (örn. evleniyor!), Metin: (davet cümlesi), Tarih:, Saat:, Yer:, Yanıt:, isteğe bağlı Stil: (Zarif altın / Klasik süslü / Sade çizgi / Çocuk renkli), Renk:, Yön: (Dikey / Yatay). Bilinmeyen alanlar [köşeli parantez].'}
 };
-const yb=()=>{const g=G();return g.hikaye?null:(YB[g.id]||null)};
+/* ---------- türe özgü profil: ton, alt tür biçimi, düzeltme örneği ---------- */
+const TON_G={
+ 'Bilgi ve konu kitabı':['Açık ve meraklı','Sohbet havasında','Ciddi'],
+ 'Ders ve eğitim kitabı':['Açık ve öğretici','Teşvik edici','Eğlenceli','Ciddi'],
+ 'Akademik ve araştırma':['Nesnel ve akademik','Eleştirel','Ciddi'],
+ 'Deneme ve makale':['Samimi ve düşünsel','Eleştirel','Duygusal','Mizahi','Ciddi'],
+ 'Rapor ve iş yazısı':['Nesnel ve resmî','Kısa ve net','Ciddi'],
+ 'Haber ve röportaj':['Tarafsız ve net','Sohbet havasında','Ciddi'],
+ 'Mizah ve hiciv':['Mizahi','İronik','Hicivli','Eğlenceli'],
+ 'Şarkı sözü':['Duygusal','Coşkulu','Sakin ve şiirsel','Eğlenceli','İsyankâr'],
+ 'Mektup, dilekçe ve başvuru':['Resmî ve saygılı','Kısa ve net','Nazik ve ikna edici','Samimi'],
+ 'Konuşma ve sunum':['Coşkulu ve ikna edici','Samimi','Resmî ve saygılı','Esprili'],
+ 'Pazarlama ve web içeriği':['Samimi ve ikna edici','Enerjik','Güven veren','Eğlenceli'],
+ 'Test ve sınav hazırlık':['Açık ve net','Teşvik edici','Ciddi'],
+ 'Belge ve sertifika':['Resmî ve saygılı','Sıcak ve kutlayıcı','Sade'],
+ 'Kartlar':['Sıcak ve samimi','Neşeli','Zarif ve resmî','Saygılı ve sade']};
+const ANLATICI_G=new Set(['Hikâye ve roman','Çocuk kitabı','Anı ve biyografi','Masal, destan ve efsane']);
+const INS_G={
+ 'Bilgi ve konu kitabı':'Zor terimleri açıkla; bir örnek daha ekle.',
+ 'Ders ve eğitim kitabı':'Öğrenci düzeyine indir; sona üç değerlendirme sorusu ekle.',
+ 'Akademik ve araştırma':'Argümanı keskinleştir; kaynak gereken yerleri işaretle.',
+ 'Anı ve biyografi':'Tarih sırasını netleştir; o günün duygusunu biraz daha aç.',
+ 'Deneme ve makale':'Karşı görüşü güçlendir; sonucu daha net bağla.',
+ 'Şiir ve derleme':'İkinci kıtada ritmi yumuşat; klişe benzetmeleri değiştir.',
+ 'Senaryo ve tiyatro':'Diyalogları kısalt; duyguyu eylemle göster.',
+ 'Rapor ve iş yazısı':'Özeti yarıya indir; önerileri maddele.',
+ 'Haber ve röportaj':'Spotu kısalt; en önemli bilgiyi ilk paragrafa al.',
+ 'Mizah ve hiciv':'Final esprisini güçlendir; tekrarları at.',
+ 'Masal, destan ve efsane':'Tekerlemeyi zenginleştir; üçlemeyi belirginleştir.',
+ 'Şarkı sözü':'Nakaratı daha akılda kalıcı yap; heceleri eşitle.',
+ 'Mektup, dilekçe ve başvuru':'Daha resmî yap; talebi ilk paragrafta açıkça söyle.',
+ 'Konuşma ve sunum':'Açılışı daha çarpıcı yap; konuşmayı iki dakikaya indir.',
+ 'Pazarlama ve web içeriği':'Başlığı güçlendir; tek bir çağrı bırak.',
+ 'Test ve sınav hazırlık':'Çeldiricileri güçlendir; çözümleri kısalt.',
+ 'Çizgi roman ve karikatür':'Balonları kısalt; son kareyi daha vurucu yap.',
+ 'Belge ve sertifika':'Metni iki cümleye indir; hitabı sıcaklaştır.',
+ 'Kartlar':'Her kartı en çok üç satıra indir.'};
+/* f: alt türün kendi biçimi, w: önerilen kelime sayısı */
+const ALT_G={
+ 'Çocuk kitabı':{'Tekerleme ve şarkı':{f:'Kısa, kafiyeli ve tekrarlı dizeler; her dize ayrı satırda, nakarat ve söyleyiş oyunu.',w:80},'Uyku hikâyesi':{f:'Sakin ve yumuşak anlatım; tekrar eden rahatlatıcı bir cümle, heyecansız ve huzurlu bir kapanış.',w:250}},
+ 'Ders ve eğitim kitabı':{'Ders planı':{f:'Ders planı biçimi: ### Ders, sınıf ve süre; ### Kazanımlar; ### Araç ve gereçler; ### Giriş; ### Etkinlik adımları (dakikalarıyla); ### Ölçme ve değerlendirme.'},'Soru bankası / test kitabı':{f:'Numaralı sorular, A–E şıkları ayrı satırda, tek doğru; sonda cevap anahtarı ve kısa çözümler.'},'Öğretmen kılavuzu':{f:'Öğretmene seslenen dil: hazırlık, ders akışı, sorulacak sorular, olası yanlış kavramalar ve değerlendirme önerisi.'},'Bilgi kartı destesi':{f:'Yalnızca "::: Etiket — Başlık" kartları; her kartta tek fikir, 1–3 satır.',w:200}},
+ 'Anı ve biyografi':{'Biyografi':{f:'Üçüncü kişi; doğum ve yetişme, dönüm noktaları, eserler ya da katkılar, miras. Tarih ve olayları uydurma; bilinmeyeni [doğrulanacak] ile işaretle.'},'Günlük / mektup derlemesi':{f:'Her parça [Tarih] ve yer satırıyla başlar; birinci kişi, içten ve gündelik dil.'},'Söyleşi':{f:'Kısa tanıtım paragrafı, ardından Soru–Cevap biçimi. Söylenmemiş söz uydurma; yanıtı bilinmeyen yere [yanıt] yaz.'}},
+ 'Şiir ve derleme':{'Haiku / kısa şiir':{f:'Üç dize (yaklaşık 5-7-5 hece), tek bir an ve doğa imgesi, açıklama yok.',w:20},'Klasik biçimli şiir':{f:'Seçilen ölçü (hece ya da aruz) ve kafiye düzeni bütün kıtalarda korunur; dörtlük ya da beyit düzeni.'},'Tekerleme':{f:'Ses tekrarı ve söyleyiş oyunu; kısa, hızlı okunan dizeler.',w:50}},
+ 'Deneme ve makale':{'Eleştiri / inceleme':{f:'Eserin künyesi, kısa tanıtım, güçlü ve zayıf yanlar örneklerle, gerekçeli kişisel değerlendirme.'},'Gezi yazısı':{f:'Başlık; yol, yer ve insan gözlemleri birinci kişiyle; duyusal ayrıntı ve pratik bilgi. Gidilmemiş yer anlatma.'}},
+ 'Senaryo ve tiyatro':{'Tiyatro oyunu':{f:'Perde ve sahne başlıkları, kişiler listesi, KARAKTER ADI ve diyalog, parantez içinde sahne yönergesi. Kamera dili yok.'},'Radyo oyunu':{f:'Yalnızca duyulanlar: EFEKT:, MÜZİK: satırları ve KARAKTER ADI ile replik. Görüntü tarifi yok.'},'Monolog':{f:'Tek kişinin kesintisiz konuşması; başta kısa bir durum yönergesi, duraklar parantez içinde.'},'Reklam filmi senaryosu':{f:'Sahne sahne: GÖRÜNTÜ:, SES:, DIŞ SES: satırları; süre (saniye) ve sonda slogan.',w:100}},
+ 'Haber ve röportaj':{'Röportaj':{f:'Başlık, kısa tanıtım, ardından Soru–Cevap. Söylenmemiş söz uydurma; yanıt bekleyen yere [yanıt] yaz.'},'Köşe yazısı':{f:'Başlık ve yazarın kendi görüşü; güncel bir olaydan yola çıkan kişisel yorum, net bir son cümle. Haber dili değil.'},'Portre':{f:'Başlık, kişiyi canlandıran bir sahne ya da ayrıntıyla giriş, yaşamı ve işi, tanıklıklar. Uydurma alıntı yok.'},'Gezi yazısı':{f:'Başlık; yol, yer ve insan gözlemleri birinci kişiyle; duyusal ayrıntı ve pratik bilgi. Gidilmemiş yer anlatma.'},'Eleştiri / inceleme':{f:'Eserin künyesi, kısa tanıtım, güçlü ve zayıf yanlar örneklerle, gerekçeli değerlendirme.'}},
+ 'Masal, destan ve efsane':{'Destan':{f:'Yüce ve ritmik söyleyiş, kahramanın doğuşu, sınavları ve zaferi; dizeli ya da uyaklı bölümler.'},'Efsane':{f:'Gerçek bir yerin, adın ya da inancın nedenini anlatan kısa anlatı; "Derler ki…" havası. Uydurma kaynak gösterme.'},'Fabl':{f:'Kahramanlar hayvan ya da nesne; kısa olay, diyalog ve sonda açık bir ders cümlesi.',w:150},'Ninni ve tekerleme':{f:'Kısa, yumuşak, tekrarlı dizeler; her dize ayrı satırda, nakarat.',w:60},'Atasözü / deyim hikâyesi':{f:'Kısa bir olay anlatılır, sonda hangi atasözü ya da deyimin doğduğu söylenir. Kurguysa bunu belirt.'}},
+ 'Şarkı sözü':{'Türkü / halk ezgisi':{f:'Dörtlükler, hece ölçüsü (7, 8 ya da 11), halk söyleyişi ve kavuştak (nakarat) dizeleri.',w:100},'Rap':{f:'[Kıta] ve [Nakarat] etiketleri; yoğun iç kafiye, akıcı ölçü, 16 dizelik kıtalar.',w:250},'Ninni':{f:'Çok kısa ve yumuşak dizeler, "ninni" tekrarı, sakin kapanış.',w:60},'Reklam müziği':{f:'15–30 saniyelik cıngıl: akılda kalıcı tek nakarat, marka adı için [Marka].',w:40}},
+ 'Mektup, dilekçe ve başvuru':{'Kişisel mektup':{f:'Yer ve tarih, sıcak hitap, hâl hatır, anlatılacaklar, dilek ve imza. Resmî dilekçe kalıbı yok.',w:250},'Özgeçmiş (CV)':{f:'Düzyazı mektup değil: ### Kişisel bilgiler, ### Özet, ### Eğitim, ### Deneyim, ### Beceriler, ### Diller, ### Referanslar; maddeli, en yeni en üstte. Bilinmeyenler [köşeli parantez].',w:300},'E-posta':{f:'"Konu:" satırı, kısa hitap, 2–3 kısa paragraf, net istek, kapanış ve ad.',w:120},'Niyet mektubu':{f:'Başvurulan program ya da görev, neden bu alan, ilgili deneyim, hedefler, kapanış ve imza.',w:350},'Başvuru / ön yazı':{f:'Hitap, başvurulan pozisyon, uygunluğu gösteren iki–üç somut nitelik, görüşme isteği, imza.',w:250},'Referans / tavsiye mektubu':{f:'Tavsiye edenin ilişkisi ve süresi, kişinin somut güçlü yanları ve örnekleri, açık tavsiye cümlesi, imza ve iletişim.'},'İtiraz / şikâyet yazısı':{f:'Makam, "Konu:", olayın tarih sırasıyla kısa özeti, itiraz gerekçesi, açık talep, ekler, tarih ve imza.'},'Teşekkür / tebrik mektubu':{f:'Sıcak hitap, neye teşekkür ya da tebrik edildiği, içten bir dilek ve imza.',w:120}},
+ 'Konuşma ve sunum':{'Sunum metni':{f:'Slayt slayt: "### Slayt 1 — Başlık", altında en çok üç madde ve "Konuşmacı notu:" satırı.'},'Tören konuşması':{f:'Protokole hitap, günün anlamı, teşekkür, kutlama ve dilekle kapanış.'},'Savunma / müdafaa':{f:'Hitap, iddianın özeti, gerekçeler ve dayanaklar sırasıyla, karşı savlara yanıt, açık talep.'},'Podcast bölümü':{f:'Açılış selamı ve konu, [müzik] işaretleri, bölümler, konuğa sorular, kapanış ve sonraki bölüm.',w:600},'Video / vlog metni':{f:'İlk cümlede kanca; GÖRÜNTÜ: ve SÖZ: satırları; sonda kısa çağrı.'},'Moderatör metni':{f:'Açılış, konuşmacı tanıtımları için [Ad Soyad], söz verme ve geçiş cümleleri, kapanış.'},'Tanıtım konuşması (pitch)':{f:'Sorun, çözüm, farkı, kanıt, istek; yaklaşık bir dakika.',w:130}},
+ 'Pazarlama ve web içeriği':{'Blog yazısı':{f:'Başlık, merak uyandıran giriş, ### ara başlıklar, örnekler, sonuç ve tek çağrı.',w:600},'Ürün açıklaması':{f:'Ürün adı, tek cümlelik fayda, 3–5 madde özellik ve faydası, kullanım bilgisi. Bilinmeyen özellik [köşeli parantez].',w:120},'Reklam metni':{f:'Birkaç kısa seçenek: başlık, alt metin ve çağrı düğmesi metni.',w:60},'Sosyal medya gönderisi':{f:'Dikkat çeken ilk satır, kısa metin, çağrı ve birkaç etiket (#).',w:60},'E-bülten':{f:'Konu satırı, ön izleme cümlesi, selam, 2–3 kısa haber, tek ana çağrı.'},'Açılış sayfası (landing page)':{f:'### Ana başlık ve alt başlık, faydalar, nasıl çalışır, sık sorular, çağrı. Uydurma yorum yok.',w:350},'Basın bülteni':{f:'Başlık, şehir ve [Tarih], 5N1K giriş paragrafı, ayrıntı, [Yetkili] açıklaması için yer, kurum bilgisi ve iletişim.'},'SSS (sık sorulan sorular)':{f:'Her soru "### …?" başlığı, altında 1–3 cümlelik net yanıt.'}},
+ 'Test ve sınav hazırlık':{'Konu anlatımı':{f:'Kısa kurallar, çözümlü örnekler, sık yapılan hatalar ve sonda birkaç pekiştirme sorusu.',w:450},'Formül ve özet kartları':{f:'Her kart "::: Hatırla — Başlık" ile başlar; altında formül ya da kural ve kısa örnek.',w:200},'Yazılı / klasik sınav':{f:'Numaralı açık uçlu sorular, puanları parantez içinde, sonda cevap ölçütleri. Şık yok.'},'Çalışma kâğıdı':{f:'Ad-soyad alanı, kısa yönerge, boşluk doldurma, eşleştirme ve kısa cevaplı etkinlikler.'},'Cevap anahtarı ve çözümler':{f:'Soru numarası, doğru cevap ve adım adım çözüm.'},'Mülakat / sözlü hazırlık':{f:'Olası soru, iyi bir cevabın ana noktaları ve takip sorusu. Şık yok.'}},
+ 'Çizgi roman ve karikatür':{'Karikatür':{f:'Tek kare: ÇİZİM: tarifi ve en çok bir balon ya da alt yazı.',w:30},'Komik şerit (strip)':{f:'3–4 kare: kurulum, gelişme, vuruş; kare başına kısa balon.',w:60},'Storyboard (görsel senaryo)':{f:'Numaralı kareler: ÇEKİM:, GÖRÜNTÜ:, SES:, süre.'}},
+ 'Rapor ve iş yazısı':{'Proje önerisi':{f:'### Özet, ### Gerekçe ve amaç, ### Hedefler, ### Yöntem ve takvim, ### Bütçe, ### Beklenen sonuçlar.'},'Kılavuz / el kitabı':{f:'Amaç ve kapsam, numaralı adımlar, uyarılar, sık yapılan hatalar.'},'Politika notu':{f:'Tek sayfa: sorun, seçenekler, her birinin artı ve eksisi, önerilen karar.'},'Teknik doküman':{f:'Kapsam, gereksinimler, yapı, adımlar, tablo ve sorun giderme; açık ve kesin dil.'}}
+};
+const altF=()=>(P&&ALT_G[G().id]||{})[P&&P.tur]||null;
+/* tür dışı etiketlerde "hikâye / sahne" sözcüğünü türün birimine çevirir */
+const tb=t=>yb()?String(t).replace(TERM_RE,termMap(G().unit,G().sahne)):t;
+const yb=()=>{const g=G();if(g.hikaye)return null;const y=YB[g.id];if(!y)return null;const a=altF();return a?{rol:y.rol,w:a.w||y.w,fmt:a.f}:y};
 const S_=(a,b)=>yb()?b:a;
 const YKURAL_GEN=`KURALLAR:
 - Yalnızca istenen metni yaz; önsöz, açıklama ya da “işte metin” gibi cümleler ekleme.
@@ -1149,13 +1209,13 @@ const RULES=`KURALLAR:
 - Gerçek dünya bilgisi (bilimsel olgu, tarih, kurum, rakam) kullanırsan doğru olsun. Emin olmadığın bilgiyi kullanma ya da temkinli yaz. Kaynak, kurum ya da istatistik uydurma.
 - Okurun yaşına uygun dil, şiddet ve korku düzeyi kullan.
 - Doğal, akıcı, yazım ve noktalama kurallarına uygun Türkçe yaz; çeviri kokan kalıplardan kaçın.`;
-function promptAll(s){return `${rolSatir()} ${S_('Aşağıdaki hikâye dosyasına ve bu hikâyenin planına sadık kalarak hikâyeyi baştan sona yaz.','Aşağıdaki proje dosyasına ve bu metnin planına sadık kalarak metni, türün kendi biçimine uygun olarak baştan sona yaz.')}\n\n=== HİKÂYE DOSYASI ===\n${bible()}\n\n${prevBlock(s)}=== ${storyBrief(s)}\n\n${formatSpec(s)}\n\n${rules()}`}
+function promptAll(s){return `${rolSatir()} ${S_('Aşağıdaki hikâye dosyasına ve bu hikâyenin planına sadık kalarak hikâyeyi baştan sona yaz.','Aşağıdaki proje dosyasına ve bu metnin planına sadık kalarak metni, türün kendi biçimine uygun olarak baştan sona yaz.')}\n\n=== ${S_('HİKÂYE DOSYASI','PROJE DOSYASI')} ===\n${bible()}\n\n${prevBlock(s)}=== ${storyBrief(s)}\n\n${formatSpec(s)}\n\n${rules()}`}
 function promptNext(s){
   const n=s.sonrakiSahne,sc=s.sahneler[n],per=Math.round(P.hedefKelime/Math.max(1,s.sahneler.length));
-  return `${rolSatir()} ${S_('Hikâyeyi sahne sahne yazıyoruz. Yalnızca sıradaki sahneyi yaz.','Metni bölüm bölüm yazıyoruz. Yalnızca sıradaki bölümü, türün biçimine uygun yaz.')}\n\n=== HİKÂYE DOSYASI ===\n${bible()}\n\n${prevBlock(s)}=== ${storyBrief(s)}\n\n=== ŞİMDİye KADAR YAZILAN METİN ===\n${s.metin||'(henüz yok; bu ilk sahne)'}\n\n=== SIRADAKİ SAHNE (${n+1}/${s.sahneler.length}) ===\n${sc.baslik}: ${sc.ozet}${sc.mekan?'\nMekân: '+sc.mekan:''}\n\nYaklaşık ${per} kelime yaz. Önceki metni tekrar etme, sahne numarası ya da sahne başlığı yazma; önceki sahnenin bıraktığı yerden akıcı biçimde sürdür.${P.sablon?`\nŞablon başlıkları: ilk sahne “Anahtar Fikir: …” satırı ve bir “### giriş başlığı” ile başlar; deney içeren sahne “### Keşif / Deney” başlığı altında yazılır${s.bolumler.veriEkrani?' ve “Veri ekranı:” ile en az üç ölçüm satırı (“- ölçüm: değer birim”) içerir':''}. Sentez, Düşün – Bul ve Evde Yap bölümlerini şimdi yazma.`:''}\n\n${rules()}`;
+  return `${rolSatir()} ${S_('Hikâyeyi sahne sahne yazıyoruz. Yalnızca sıradaki sahneyi yaz.','Metni bölüm bölüm yazıyoruz. Yalnızca sıradaki bölümü, türün biçimine uygun yaz.')}\n\n=== ${S_('HİKÂYE DOSYASI','PROJE DOSYASI')} ===\n${bible()}\n\n${prevBlock(s)}=== ${storyBrief(s)}\n\n=== ŞİMDİye KADAR YAZILAN METİN ===\n${s.metin||'(henüz yok; bu ilk sahne)'}\n\n=== SIRADAKİ SAHNE (${n+1}/${s.sahneler.length}) ===\n${sc.baslik}: ${sc.ozet}${sc.mekan?'\nMekân: '+sc.mekan:''}\n\nYaklaşık ${per} kelime yaz. Önceki metni tekrar etme, sahne numarası ya da sahne başlığı yazma; önceki sahnenin bıraktığı yerden akıcı biçimde sürdür.${P.sablon?`\nŞablon başlıkları: ilk sahne “Anahtar Fikir: …” satırı ve bir “### giriş başlığı” ile başlar; deney içeren sahne “### Keşif / Deney” başlığı altında yazılır${s.bolumler.veriEkrani?' ve “Veri ekranı:” ile en az üç ölçüm satırı (“- ölçüm: değer birim”) içerir':''}. Sentez, Düşün – Bul ve Evde Yap bölümlerini şimdi yazma.`:''}\n\n${rules()}`;
 }
-function promptClose(s){return `${rolSatir()} Aşağıdaki hikâyenin kapanış ve etkinlik bölümlerini yaz.\n\n=== HİKÂYE DOSYASI ===\n${bible()}\n\n=== ${storyBrief(s)}\n\n=== HİKÂYE METNİ ===\n${s.metin}\n\nŞu bölümleri Markdown başlıklarıyla yaz:\n### Günün Sentezi ve Yeni Soru  → sonucu özetleyen kısa paragraf; bilge karakterin akılda kalıcı tek sözü; rehberin “Yarın: …? Ölçmeye hazır mısınız?” biçiminde sonraki hikâyenin sorusunu bırakması.\n${s.bolumler.dusunBul?'### Düşün – Bul  → 4 numaralı soru: anlama, yorumlama, uygulama, fikir.\n':''}${s.bolumler.eveYap?'### Evde Yap: <Etkinlik Adı>  → **Malzemeler:** ve **Uygulama:** (güvenlik notuyla).\n':''}\nYalnızca bu bölümleri yaz; önceki metni tekrar etme.\n\n${rules()}`}
-function promptCont(s){return `${rolSatir()} ${S_('Aşağıdaki hikâye metnini kesildiği yerden, akışı ve üslubu bozmadan sürdür.','Aşağıdaki metni kesildiği yerden, türün biçimini ve üslubu bozmadan sürdür.')} Yaklaşık ${Math.round(P.hedefKelime/3)} kelime ekle. Önceki metni tekrar etme; yalnızca devamını yaz.\n\n=== HİKÂYE DOSYASI ===\n${bible()}\n\n=== ${storyBrief(s)}\n\n=== METİN ===\n${s.metin}\n\n${rules()}`}
+function promptClose(s){return `${rolSatir()} Aşağıdaki hikâyenin kapanış ve etkinlik bölümlerini yaz.\n\n=== ${S_('HİKÂYE DOSYASI','PROJE DOSYASI')} ===\n${bible()}\n\n=== ${storyBrief(s)}\n\n=== HİKÂYE METNİ ===\n${s.metin}\n\nŞu bölümleri Markdown başlıklarıyla yaz:\n### Günün Sentezi ve Yeni Soru  → sonucu özetleyen kısa paragraf; bilge karakterin akılda kalıcı tek sözü; rehberin “Yarın: …? Ölçmeye hazır mısınız?” biçiminde sonraki hikâyenin sorusunu bırakması.\n${s.bolumler.dusunBul?'### Düşün – Bul  → 4 numaralı soru: anlama, yorumlama, uygulama, fikir.\n':''}${s.bolumler.eveYap?'### Evde Yap: <Etkinlik Adı>  → **Malzemeler:** ve **Uygulama:** (güvenlik notuyla).\n':''}\nYalnızca bu bölümleri yaz; önceki metni tekrar etme.\n\n${rules()}`}
+function promptCont(s){return `${rolSatir()} ${S_('Aşağıdaki hikâye metnini kesildiği yerden, akışı ve üslubu bozmadan sürdür.','Aşağıdaki metni kesildiği yerden, türün biçimini ve üslubu bozmadan sürdür.')} Yaklaşık ${Math.round(P.hedefKelime/3)} kelime ekle. Önceki metni tekrar etme; yalnızca devamını yaz.\n\n=== ${S_('HİKÂYE DOSYASI','PROJE DOSYASI')} ===\n${bible()}\n\n=== ${storyBrief(s)}\n\n=== METİN ===\n${s.metin}\n\n${rules()}`}
 function betimEdit(s){
   const bt=s.betimle,L=['BETİMLEME: Yeniden yazarken hikâye dosyasındaki betimleme planına (düzey, duyular, üslup, mekân ve karakter betimleri) uy. Betimlemesi eksik ya da yetersiz sahnelere düzeye uygun somut betimleme ekle; zaten iyi olan betimleri koru. Betimleme eylemi ve diyaloğu boğmasın.'];
   const ov=bt.duzey&&bt.duzey!=='Kitap geneli'?bt.duzey:'';
@@ -1165,8 +1225,8 @@ function betimEdit(s){
   if(bt.imge)L.push('Öne çıkacak ayrıntı / imge: '+bt.imge);
   if(bt.not)L.push('Betimleme notu: '+bt.not);
   return L.join('\n')}
-function promptEdit(s,ins){return `${edRol()} Aşağıdaki metni talimata göre düzenle. Talimatın gerektirmediği her şeyi olduğu gibi koru (${S_('başlıklar, karakter sesleri, olaylar','başlıklar, türün biçimi ve yapısı')}). Düzenlenmiş metnin tamamını geri ver; açıklama ekleme.\n\n=== HİKÂYE DOSYASI ===\n${bible()}\n\n=== TALİMAT ===\n${ins}\n\n${betimEdit(s)}\n\n=== METİN ===\n${s.metin}`}
-function promptSel(s,sel,ins){return `${edRol()} Aşağıdaki ${S_('hikâyede','metinde')} yalnızca işaretli bölümü talimata göre yeniden yaz. Yeni bölüm, çevresindeki metne akıcı biçimde bağlansın. Yalnızca işaretli bölümün yerine geçecek metni ver; açıklama ekleme.\n\n=== HİKÂYE DOSYASI ===\n${bible()}\n\n=== TÜM METİN (bağlam) ===\n${s.metin}\n\n=== YENİDEN YAZILACAK BÖLÜM ===\n${sel}\n\n=== TALİMAT ===\n${ins}\n\n${betimEdit(s)}`}
+function promptEdit(s,ins){return `${edRol()} Aşağıdaki metni talimata göre düzenle. Talimatın gerektirmediği her şeyi olduğu gibi koru (${S_('başlıklar, karakter sesleri, olaylar','başlıklar, türün biçimi ve yapısı')}). Düzenlenmiş metnin tamamını geri ver; açıklama ekleme.\n\n=== ${S_('HİKÂYE DOSYASI','PROJE DOSYASI')} ===\n${bible()}\n\n=== TALİMAT ===\n${ins}\n\n${betimEdit(s)}\n\n=== METİN ===\n${s.metin}`}
+function promptSel(s,sel,ins){return `${edRol()} Aşağıdaki ${S_('hikâyede','metinde')} yalnızca işaretli bölümü talimata göre yeniden yaz. Yeni bölüm, çevresindeki metne akıcı biçimde bağlansın. Yalnızca işaretli bölümün yerine geçecek metni ver; açıklama ekleme.\n\n=== ${S_('HİKÂYE DOSYASI','PROJE DOSYASI')} ===\n${bible()}\n\n=== TÜM METİN (bağlam) ===\n${s.metin}\n\n=== YENİDEN YAZILACAK BÖLÜM ===\n${sel}\n\n=== TALİMAT ===\n${ins}\n\n${betimEdit(s)}`}
 function jsonHead(){return `${S_('Sen yaratıcı bir Türkçe hikâye danışmanısın. Aşağıdaki hikâye dosyasını göz önünde tut.',`Sen yaratıcı bir Türkçe ${(yb()||{}).rol} ve içerik danışmanısın. Aşağıdaki proje dosyasını göz önünde tut.`)}\n\n${bible()}\n\n`}
 
 /* ---------- küçük Markdown çevirici ---------- */
@@ -1358,12 +1418,12 @@ const KT={
     fl:{'tema.ana':'Ana konu','tema.mesaj':'Kitabın temel mesajı','tema.alt':'Alt konular','tema.motifler':'Anahtar kavramlar ve terimler','kurgu.catisma':'Ele alınan temel sorun','kurgu.doruk':'En önemli bulgu / ana iddia','kurgu.cozum':'Sonuç ve çıkarım','kurgu.sonSoru':'Sonraki bölüme bırakılan soru','anahtarFikir':'Bölümün ana iddiası (tek cümle)','soru':'Sonraki bölüme geçiş sorusu'},
     opts:{'kurgu.yapi':['Konudan ayrıntıya','Soru → açıklama → örnek → özet','Kronolojik','Problem ve çözüm','Serbest']},
     yonerge:'Kurmaca olmayan bir bilgi kitabı. İstemdeki "hikâye" sözcüğü bu projede "bölüm" demektir; "hikâye yazarı" rolünü bu türün yazarı olarak yorumla. Karakter, olay örgüsü ve kurmaca betimleme kullanma; açık, doğru ve kanıta dayalı anlat. Bilmediğin bilgiyi, rakamı ya da kaynağı uydurma; emin olmadığın yerde bunu belirt.'},
-  'Ders ve eğitim kitabı':{kisa:'Kazanım, açıklama, örnek, etkinlik, değerlendirme ve bilgi kartı destesi.',unit:'bölüm',
+  'Ders ve eğitim kitabı':{kisa:'Kazanım, açıklama, örnek, etkinlik ve değerlendirme.',unit:'bölüm',
     tabs:['coz','fikir','tema','kurgu','gorsel','yaz','onsoz','kitap'],tabAd:{tema:'Kazanımlar ve kavramlar',kurgu:'Ders akışı'},
-    tur:['Ders kitabı','Çalışma kitabı','Konu anlatımı','Etkinlik kitabı','Bilgi kartı destesi','Soru bankası / test kitabı','Öğretmen kılavuzu','Ders notu / özet','Ders planı','Sınav hazırlık kitabı'],
+    tur:['Ders kitabı','Çalışma kitabı','Etkinlik kitabı','Ders notu / özet','Ders planı','Öğretmen kılavuzu'],
     fl:{'tema.ana':'Ünitenin / dersin konusu','tema.mesaj':'Temel kazanım','tema.alt':'Alt kazanımlar','tema.motifler':'Anahtar kavramlar','kurgu.catisma':'Öğrencinin zorlanacağı nokta','kurgu.doruk':'Uygulama / etkinlik','kurgu.cozum':'Ölçme ve değerlendirme','kurgu.sonSoru':'Sonraki konuya köprü','anahtarFikir':'Bölümün kazanımı (tek cümle)','soru':'Sonraki bölüme geçiş sorusu'},
     opts:{'kurgu.yapi':['Kazanım → açıklama → örnek → etkinlik → değerlendirme','Sorgulayarak öğrenme (5E)','Konudan ayrıntıya','Serbest']},
-    yonerge:'Eğitim / ders kitabı. İstemdeki "hikâye" sözcüğü bu projede "bölüm / ünite" demektir; "hikâye yazarı" rolünü bu türün yazarı olarak yorumla. Kazanım, açıklama, örnek, etkinlik ve değerlendirme sırasını izle; öğrenci düzeyine uygun, doğru ve sade yaz. Gerektiğinde ders kitabındaki gibi kısa bilgi kartları (Biliyor muydun?, Hatırla, Dikkat, İpucu, Örnek) kullan. Bir bilgi kartı şu biçimde yazılır: önce `::: Etiket — Kısa başlık` satırı, altında 1–3 satırlık metin; kartlar arasında boş satır bırak (etiketler: Biliyor muydun?, Hatırla, Dikkat, İpucu, Örnek, Önemli, Merak et). Alt tür "Bilgi kartı destesi" ise metni baştan sona bu kartlardan kur; her kart tek fikirli olsun, kartların arasına yalnızca gerekirse çok kısa bir ara başlık koy. Bilgi, rakam ya da kaynak uydurma.'},
+    yonerge:'Eğitim / ders kitabı. İstemdeki "hikâye" sözcüğü bu projede "bölüm / ünite" demektir; "hikâye yazarı" rolünü bu türün yazarı olarak yorumla. Kazanım, açıklama, örnek, etkinlik ve değerlendirme sırasını izle; öğrenci düzeyine uygun, doğru ve sade yaz. Gerektiğinde ders kitabındaki gibi kısa bilgi kartları (Biliyor muydun?, Hatırla, Dikkat, İpucu, Örnek) kullan. Bir bilgi kartı şu biçimde yazılır: önce `::: Etiket — Kısa başlık` satırı, altında 1–3 satırlık metin; kartlar arasında boş satır bırak (etiketler: Biliyor muydun?, Hatırla, Dikkat, İpucu, Örnek, Önemli, Merak et). Bilgi, rakam ya da kaynak uydurma.'},
   'Akademik ve araştırma':{kisa:'Araştırma sorusu, kavramsal çerçeve, argüman ve bulgular.',unit:'bölüm',
     tabs:['coz','fikir','tema','kurgu','gorsel','yaz','onsoz','kitap'],tabAd:{tema:'Araştırma sorusu ve kavramlar',kurgu:'Yöntem ve bulgular'},
     tur:['Monografi','Tez uyarlaması','Derleme / editörlü kitap','Kuramsal inceleme','Saha araştırması'],
@@ -1372,13 +1432,13 @@ const KT={
     yonerge:'Akademik / araştırma kitabı. İstemdeki "hikâye" sözcüğü bu projede "bölüm" demektir; "hikâye yazarı" rolünü bu türün yazarı olarak yorumla. Akademik dil, açık argüman ve gerekçelendirme kullan. Kaynak, atıf, rakam ya da bulgu uydurma; atıf gereken yere [kaynak gerekli] yaz.'},
   'Anı ve biyografi':{kisa:'Gerçek yaşam anlatısı: kişiler, dönem, yerler ve dönüm noktaları.',unit:'bölüm',
     tabAd:{karakter:'Kişiler',mekan:'Yer ve dönem',kurgu:'Zaman çizgisi'},
-    tur:['Anı','Biyografi','Otobiyografi','Günlük / mektup derlemesi','Söyleşi'],
+    tur:['Anı','Biyografi','Otobiyografi','Günlük / mektup derlemesi'],
     fl:{'kurgu.catisma':'Dönüm noktası / zorluk','kurgu.doruk':'En belirleyici an','kurgu.cozum':'Sonuç ve miras','kurgu.sonSoru':'Sonraki bölüme bırakılan soru'},
     opts:{'kurgu.yapi':['Kronolojik','Dönüm noktalarına göre','Tematik','Geri dönüşlü','Serbest']},
     yonerge:'Anı / biyografi: gerçek bir yaşam anlatısı. İstemdeki "hikâye" sözcüğü bu projede "bölüm" demektir; "hikâye yazarı" rolünü bu türün yazarı olarak yorumla. Gerçekte yaşanmamış olay, söz ya da ayrıntı uydurma; bilinmeyeni belirt ya da yazara bırak. Anlatım sesi tutarlı olsun.'},
   'Deneme ve makale':{kisa:'Düşünce yazısı: konu, savunulan görüş, akış ve sonuç.',unit:'bölüm',
     tabs:['coz','fikir','tema','kurgu','gorsel','yaz','onsoz','kitap'],tabAd:{tema:'Konu ve görüşler',kurgu:'Akış'},
-    tur:['Deneme','Makale derlemesi','Köşe yazıları','Eleştiri','Gezi yazısı'],
+    tur:['Deneme','Makale derlemesi','Eleştiri / inceleme','Gezi yazısı'],
     fl:{'tema.ana':'Ana konu','tema.mesaj':'Savunulan görüş','tema.alt':'Alt başlıklar','tema.motifler':'Tekrarlanan imgeler ve kavramlar','kurgu.catisma':'Tartışılan gerilim / karşı görüş','kurgu.doruk':'Düşüncenin düğüm noktası','kurgu.cozum':'Varılan sonuç','kurgu.sonSoru':'Açık bırakılan soru','anahtarFikir':'Yazının ana düşüncesi (tek cümle)','soru':'Sonraki yazıya geçiş sorusu'},
     opts:{'kurgu.yapi':['Tez → gerekçe → karşı görüş → sonuç','Soru → keşif → cevap','Anekdottan genele','Serbest']},
     yonerge:'Deneme / makale. İstemdeki "hikâye" sözcüğü bu projede "bölüm / yazı" demektir; "hikâye yazarı" rolünü bu türün yazarı olarak yorumla. Tez, gerekçe ve karşı görüşle ilerleyen akıcı, kişisel bir düşünce yazısı yaz. Olgusal iddialarda, rakamda ve alıntıda uydurma yapma.'},
@@ -1389,7 +1449,7 @@ const KT={
     yonerge:'Şiir / derleme. İstemdeki "hikâye" sözcüğü bu projede "şiir" demektir; "hikâye yazarı" rolünü şair olarak yorumla. İmge, ses, ritim ve dize kırılmasına özen göster; düzyazıya çevirme, dizeleri ayrı satırlara yaz. Klişe benzetmelerden kaçın.'},
   'Senaryo ve tiyatro':{kisa:'Sahne ve ekran yazısı: karakter, diyalog, sahne ve çatışma.',unit:'bölüm',sahne:null,
     tabAd:{karakter:'Karakterler',mekan:'Mekân ve dekor',betimle:'Sahne tasviri',kurgu:'Sahne planı'},
-    tur:['Kısa film senaryosu','Tiyatro oyunu','Radyo oyunu','Dizi bölümü','Monolog','Oyun senaryosu','Etkileşimli kurgu','Reklam filmi senaryosu'],
+    tur:['Kısa film senaryosu','Tiyatro oyunu','Radyo oyunu','Dizi bölümü','Monolog','Video oyunu senaryosu','Etkileşimli kurgu','Reklam filmi senaryosu'],
     fl:{'kurgu.catisma':'Dramatik çatışma','kurgu.doruk':'Doruk sahnesi','kurgu.cozum':'Çözüm / kapanış','kurgu.sonSoru':'Açık bırakılan soru'},
     opts:{'kurgu.yapi':['Üç perde','Tek perde','Açılış → çatışma → doruk → çözüm','Serbest']},
     yonerge:'Senaryo / oyun metni. İstemdeki "hikâye" sözcüğü bu projede "bölüm / perde" demektir; "hikâye yazarı" rolünü senarist ya da oyun yazarı olarak yorumla. Sahne başlığını "SAHNE 1 — İÇ./DIŞ. MEKÂN – ZAMAN" biçiminde yaz; sahne tasviri kısa, şimdiki zamanda ve yalnızca görülüp duyulabilen şeylerden oluşsun. Karakter adını büyük harfle ayrı satıra yaz, altına diyalog gelsin; gerekirse parantez içinde kısa oyun yönergesi ver. İç ses ve romansı anlatım kullanma; duyguyu eylem ve diyalogla göster.'},
@@ -1401,7 +1461,7 @@ const KT={
     yonerge:'Rapor / iş yazısı. İstemdeki "hikâye" sözcüğü bu projede "bölüm" demektir; "hikâye yazarı" rolünü bu türün yazarı olarak yorumla. Kısa, net ve nesnel yaz; sonucu başta ver, ardından bulguları, önerileri ve eylem planını sırala. Rakam, tarih, kaynak ya da bulgu uydurma; bilinmeyen yere [veri gerekli] yaz.'},
   'Haber ve röportaj':{kisa:'Gazetecilik: haber, röportaj; 5N1K, kaynaklar ve doğrulama.',unit:'bölüm',
     tabs:['coz','fikir','tema','kurgu','gorsel','yaz','onsoz','kitap'],tabAd:{tema:'Haber konusu',kurgu:'Haber akışı'},
-    tur:['Haber','Röportaj','Haber analizi','Araştırma haberi','Portre','Gezi yazısı','Eleştiri / inceleme','Köşe yazısı'],
+    tur:['Haber','Röportaj','Haber analizi','Araştırma haberi','Portre','Köşe yazısı'],
     fl:{'tema.ana':'Haber konusu','tema.mesaj':'Haberin özü (manşet cümlesi)','tema.alt':'Yan başlıklar','tema.motifler':'Kaynaklar ve kişiler','kurgu.catisma':'Haber değeri / çatışma','kurgu.doruk':'En önemli bilgi','kurgu.cozum':'Gelişme ve sonuç','kurgu.sonSoru':'Yanıtsız kalan soru','anahtarFikir':'Yazının ana bilgisi (tek cümle)','soru':'Sonraki yazıya geçiş'},
     opts:{'kurgu.yapi':['Ters piramit (en önemli bilgi önce)','Soru → yanıt (söyleşi)','Kronolojik','Serbest']},
     yonerge:'Haber / röportaj. İstemdeki "hikâye" sözcüğü bu projede "yazı" demektir; "hikâye yazarı" rolünü muhabir ya da editör olarak yorumla. En önemli bilgiyi başa koy; 5N1K sorularını (ne, nerede, ne zaman, kim, neden, nasıl) yanıtla; tarafsız ve kaynak belirterek yaz. Olay, söz, alıntı, rakam ya da kaynak uydurma; doğrulanmamış bilgiyi [doğrulanacak] ile işaretle.'},
@@ -1413,7 +1473,7 @@ const KT={
     yonerge:'Mizah / hiciv. İstemdeki "hikâye" sözcüğü bu projede "yazı" demektir; "hikâye yazarı" rolünü mizah yazarı olarak yorumla. Abartı, ironi, beklenmedik karşılaştırma ve zamanlamayla güldür; en iyi espriyi sona ya da cümlenin sonuna sakla. Kişileri, grupları ya da özellikleri aşağılama; ayrımcı kalıplardan kaçın; gerçek kişilere uydurma söz ya da olay yükleme.'},
   'Masal, destan ve efsane':{kisa:'Halk anlatıları: masal, efsane, destan; kahraman, sınav, ödül ve ibret.',unit:'bölüm',
     tabAd:{karakter:'Kahramanlar',mekan:'Diyar ve mekânlar',betimle:'Anlatım ve betimleme',kurgu:'Olay örgüsü'},
-    tur:['Masal','Efsane','Destan','Halk hikâyesi','Fabl','Mitoloji uyarlaması','Atasözü / deyim hikâyesi','Ninni ve tekerleme'],
+    tur:['Masal','Efsane','Destan','Halk hikâyesi','Fabl','Mitoloji uyarlaması','Atasözü / deyim hikâyesi'],
     fl:{'kurgu.catisma':'Engel / sınav','kurgu.doruk':'En zorlu sınav','kurgu.cozum':'Ödül / ibret','kurgu.sonSoru':'Dilek ya da ibret sorusu'},
     opts:{'kurgu.yapi':['Bir varmış, bir yokmuş (giriş–gelişme–sonuç)','Üç deneme (üç görev ya da üç kardeş)','Kahramanın yolculuğu (destan)','Neden–sonuç (efsane)','Serbest']},
     yonerge:'Halk anlatısı türü. İstemdeki "hikâye" sözcüğü bu projede "bölüm" demektir; "hikâye yazarı" rolünü masal anlatıcısı / destan ozanı olarak yorumla. Masalda tekerleme girişi ("Bir varmış, bir yokmuş…"), üçleme (üç görev, üç kardeş), iyi–kötü karşıtlığı, olağanüstü yardımcılar ve dilek / ödül kapanışı kullan. Efsanede bir yerin, olayın ya da inancın nedenini anlat. Destanda yüce, ölçülü, soylu bir dil, kahramanlık ve ortak kimlik duygusu kullan. Halk kültüründeki gerçek bir masalı, destanı ya da efsaneyi anlatıyorsan kaynağını belirt; uydurma kaynak ve rivayet verme. Yeni, özgün bir anlatı yazıyorsan bunu açıkça özgün olarak yaz. Okur yaşına uygun, şiddeti yumuşatılmış bir dil kullan.'},
@@ -1443,7 +1503,7 @@ const KT={
     yonerge:'Pazarlama / web içeriği. İstemdeki "hikâye" sözcüğü bu projede "içerik" demektir; "hikâye yazarı" rolünü içerik yazarı olarak yorumla. Hedef kitleyi ve amacı belirle; başlıkta fayda vaat et, kısa paragraflar ve ara başlıklar kullan, tek bir harekete geçirici çağrı koy, anahtar kelimeyi doğal yerleştir. Ürün özelliği, fiyat, ödül, müşteri yorumu, istatistik ya da sertifika uydurma; doğrulanmamış iddiayı [doğrulanacak] ile işaretle. Yanıltıcı, abartılı ya da rakibi karalayan ifadelerden ve sahte yorumlardan kaçın.'},
   'Test ve sınav hazırlık':{kisa:'Sınav hazırlığı: konu anlatımı, soru bankası, deneme, çıkmış soru çözümü, özet kartları.',unit:'bölüm',
     tabs:['coz','fikir','tema','kurgu','gorsel','yaz','onsoz','kitap'],tabAd:{tema:'Konu ve kazanımlar',kurgu:'Çalışma akışı'},
-    tur:['Konu anlatımı','Soru bankası / test kitabı','Deneme sınavı','Çıkmış soru çözümleri','Formül ve özet kartları','Yazılı / klasik sınav','Çalışma kâğıdı','Cevap anahtarı ve çözümler','Branş denemesi','Mülakat / sözlü hazırlık'],
+    tur:['Konu anlatımı','Soru bankası / test kitabı','Deneme sınavı','Çıkmış soru çözümleri','Formül ve özet kartları','Yazılı / klasik sınav','Çalışma kâğıdı','Cevap anahtarı ve çözümler','Mülakat / sözlü hazırlık'],
     fl:{'tema.ana':'Konu ve hedef sınav','tema.mesaj':'Hedef kazanım / ana kural','tema.alt':'Alt konular','tema.motifler':'Anahtar kavram ve formüller','kurgu.catisma':'Öğrencinin sık yaptığı hata','kurgu.doruk':'Örnek soru tipi','kurgu.cozum':'Ölçme ve değerlendirme','kurgu.sonSoru':'Sonraki konuya köprü','anahtarFikir':'Bölümün kazanımı (tek cümle)','soru':'Sonraki bölüme geçiş'},
     opts:{'kurgu.yapi':['Kazanım → konu anlatımı → çözümlü örnek → test → cevap anahtarı','Özet kart → soru → çözüm','Deneme: soru sayısı ve süre belirli','Serbest']},
     yonerge:'Sınav hazırlık materyali (LGS, YKS, KPSS, ALES, DGS, YDS / YÖKDİL, TUS / DUS, bursluluk, okul yazılı sınavları, ehliyet, TOEFL / IELTS ve benzeri her sınav). İstemdeki "hikâye" sözcüğü bu projede "bölüm" demektir; "hikâye yazarı" rolünü bu türün yazarı olarak yorumla. Hedef sınavı ve düzeyi belirle. Konu anlatımında kısa kural, çözümlü örnek ve sık yapılan hata ver; test sorularında A–E gibi şıkları ayrı satıra yaz, tek doğru cevap olsun, çeldiriciler makul olsun; sonda numaralı cevap anahtarı ve kısa çözüm ver. Soru sayısı, süre, puanlama, yanlış-doğru oranı ve müfredat güncel ÖSYM / MEB / sınav kurumu kılavuzuna göre değişir; bunları emin değilsen uydurma, [güncel kılavuza bak] yaz. Gerçek çıkmış soruyu aynen kopyalama; özgün soru yaz, doğru cevabı hesabıyla doğrula.'},
@@ -1467,6 +1527,9 @@ const KT={
     yonerge:'Kart metni (bilgi, çalışma, oyun, davetiye, tebrik, teşekkür vb.). İstemdeki "hikâye" sözcüğü bu projede "kart seti / bölüm" demektir; "hikâye yazarı" rolünü kart ve davetiye yazarı olarak yorumla. Her kartı şu biçimde yaz: önce `::: Etiket — Kısa başlık` satırı, altında 1–4 satırlık metin; kartlar arasında boş satır bırak. Etiketler: Biliyor muydun?, Hatırla, Dikkat, İpucu, Örnek, Önemli, Merak et, Soru, Cevap, Görev, Bilmece, Davetiye, Tebrik, Teşekkür, Not, Program. Kısa, tek fikirli, okunaklı ve kibar yaz. Davetiyede davet cümlesi, tarih, saat, mekân, yanıt bilgisi ve (varsa) giyim ya da hediye notunu ver. Tarih, saat, adres, telefon, kişi ve kurum adı gibi bilgileri uydurma; bilinmeyen yere [Tarih], [Saat], [Mekân], [Telefon], [Alıcı Adı] yaz. Taziye ve anma kartlarında saygılı, sade ve abartısız bir dil kullan. Soru kartlarında cevabı ayrı bir Cevap kartında ver.'},
 };
 const GENRES=Object.keys(KT).map(id=>Object.assign({id,ad:id,tabs:null,tabAd:{},fl:{},opts:{},hikaye:false},KT[id]));
+GENRES.forEach(g=>{if(TON_G[g.id])g.opts=Object.assign({},g.opts,{ton:TON_G[g.id]});if(g.id==='Şiir ve derleme')g.opts=Object.assign({},g.opts,{'kurgu.yapi':['Tek şiir: imgeden duyguya','Numaralı bölümlerden oluşan şiir','Temaya göre sıralanan derleme','Serbest']})});
+/* türe uymayan, hiç değiştirilmemiş varsayılanları türün kendi seçeneğine çevirir */
+function turUyum(p){const g=GENRES.find(x=>x.id===p.kitapTuru);if(!g)return p;if(p.tur==='Oyun senaryosu')p.tur='Video oyunu senaryosu';if(p.tur===TURLER[0]&&!g.tur.includes(p.tur))p.tur=g.tur[0];const t=g.opts.ton;if(t&&!t.includes(p.ton)&&p.ton===TONLAR[0])p.ton=t[0];const y=g.opts['kurgu.yapi'];if(y&&p.kurgu&&p.kurgu.yapi===YAPILAR[0])p.kurgu.yapi=y[0];return p}
 let TUR_OVR=null;
 const G=()=>GENRES.find(x=>x.id===(TUR_OVR||(P&&P.kitapTuru)))||GENRES[0];
 const visTabs=()=>{const g=G(),Cx=cikti(P);return TABS.filter(t=>(!g.tabs||g.tabs.includes(t[0]))&&(t[0]!=='onsoz'||Cx.onsoz||Cx.kapanis)).map(t=>[t[0],g.tabAd[t[0]]||t[1]])};
@@ -1533,8 +1596,8 @@ function fikirButun(){
   ${fld('Okurun yaş grubu','okurYas',{opts:GG.opts.okurYas||YASLAR})}
   ${fld(KM.okur,'okurTanim',{rows:3,cls:'wide',ph:ph(OR.okurTanim,160)||'Kim? Neyi sever, neyi merak eder, neyi bilmez?'})}
   ${fld(KM.soru,'anaSoru',{rows:2,cls:'wide',ph:ph(OR.anaSoru,140)||'Yazı tek bir soruya yanıt arıyorsa, o soru nedir?'})}</div></section>
-  <section class="card"><h2>Yazım üslubu</h2><p class="lead">Yapay zekâ metni nasıl yazsın? Ton, bakış, dil düzeyi ve uzunluk.</p><div class="grid">
-  ${fld('Ton','ton',{opts:TONLAR})}${fld('Anlatıcı bakış açısı','bakis',{opts:BAKIS})}${fld('Zaman kipi','kip',{opts:KIPLER})}${fld('Dil düzeyi','dilSeviyesi',{opts:DILLER})}
+  <section class="card"><h2>Yazım üslubu</h2><p class="lead">Yapay zekâ metni nasıl yazsın? Ton, ${ANLATICI_G.has(GG.id)?'bakış, ':''}dil düzeyi ve uzunluk.</p><div class="grid">
+  ${fld('Ton','ton',{opts:TONLAR})}${ANLATICI_G.has(GG.id)?fld('Anlatıcı bakış açısı','bakis',{opts:BAKIS})+fld('Zaman kipi','kip',{opts:KIPLER}):''}${fld('Dil düzeyi','dilSeviyesi',{opts:DILLER})}
   ${fld('Hedef kelime sayısı (hikâye başına)','hedefKelime',{type:'number',min:20,max:4000,step:10})}
   ${fld('Yazım kalitesi','kalite',{opts:Object.keys(KALITE),hint:'Hızlı: kısa bekleme. Derin: daha özenli ama yavaş.'})}</div>
   ${G().hikaye?`<div class="checks" style="margin-top:14px"><label><input type="checkbox" data-b="sablon"${P.sablon?' checked':''}> Şablon yapısını kullan (Anahtar Fikir, deney ve veri ekranı, sentez, Düşün – Bul, Evde Yap)</label></div>`:''}</section>`;
@@ -1545,7 +1608,7 @@ function karakterButun(){
   ${fld('Odak / düşünme biçimi',b+'odak',{ph:'Sezgi, bilgi, kanıt, ölçüm…'})}${fld('Kusuru',b+'kusur')}${fld('İstediği ve korktuğu şey',b+'istekKorku')}
   ${fld('İmza cümlesi',b+'imza')}${fld('Konuşma tarzı',b+'konusma')}${fld('Görünüm ve eşyası',b+'gorunum')}
   ${fld((G().hikaye?'Hikâyedeki':'Metindeki')+' rolü ve tutumu',b+'hikayedeRol',{rows:2,cls:'wide'})}</div></article>`}).join('');
-  return `<section class="card"><h2>Karakterler</h2><p class="lead">Şablondaki gibi bir rehber, birkaç ana karakter ve gerekirse konuk karakterler tanımla. Karakter ne kadar ayırt edilirse, yapay zekâ o kadar tutarlı yazar.</p>
+  return `<section class="card"><h2>Karakterler</h2><p class="lead">${G().id==='Anı ve biyografi'?'Anlatıda yer alan gerçek kişileri tanımla. Bilmediğin ayrıntıyı boş bırak, uydurma.':G().id==='Hikâye ve roman'?'Şablondaki gibi bir rehber, birkaç ana karakter ve gerekirse konuk karakterler tanımla. Karakter ne kadar ayırt edilirse, yapay zekâ o kadar tutarlı yazar.':'Ana ve yan karakterleri tanımla. Karakter ne kadar ayırt edilirse, yapay zekâ o kadar tutarlı yazar.'}</p>
   <div class="row"><button class="btn primary" data-act="char-add">+ Karakter ekle</button>
   <span class="row">${aiBtn('char-ai','Karakter öner')}<label class="row" style="font-size:13px">Adet <input id="nChar" type="number" min="1" max="8" value="3" style="width:64px"></label></span></div></section>
   ${cards?`<div class="cards2">${cards}</div>`:'<div class="card empty">Henüz karakter yok. Elle ekle ya da yapay zekâdan öneri iste.</div>'}`;
@@ -1660,7 +1723,7 @@ function yazButun(){
     if(YM==='duzenle')return `<article class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${i+1}. ${esc(h.baslik||bosAd())}</h3><small>${words(h.metin)} kelime</small></div><textarea class="bk" data-b="hikayeler.${i}.metin" rows="${Math.max(6,Math.min(28,Math.ceil((h.metin||'').length/90)+3))}" placeholder="Bu hikâye henüz yazılmadı. Buraya yazabilir ya da yapay zekâya yazdırabilirsin.">${esc(h.metin)}</textarea></article>`;
     return `<article class="card book"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${i+1}. ${esc(h.baslik||bosAd())}</h3><span class="row"><small>${words(h.metin)} kelime</small><button class="btn sm" data-act="lv-open" data-t="yaz" data-id="${h.id}">Düzenle</button></span></div>
     <div class="prose" style="max-width:none">${(h.metin||'').trim()?md(h.metin):'<p><em>Henüz yazılmadı.</em></p>'}</div></article>`}).join('');
-  return `<section class="card"><h2>Kitabın tamamı</h2><p class="lead">${L.length} hikâye · toplam ${tot} kelime (hedef yaklaşık ${L.length*P.hedefKelime}). Hikâyeleri tek tek yazmak için <b>Hikâye hikâye</b> düzeyine geç ya da buradan hepsini birlikte yönet.</p>
+  return `<section class="card"><h2>${S_('Kitabın tamamı','Metnin tamamı')}</h2><p class="lead">${L.length} hikâye · toplam ${tot} kelime (hedef yaklaşık ${L.length*P.hedefKelime}). Hikâyeleri tek tek yazmak için <b>Hikâye hikâye</b> düzeyine geç ya da buradan hepsini birlikte yönet.</p>
   <div class="row" style="margin-bottom:10px">${aiBtn('w-books',bos?`Boş ${bos} hikâyeyi sırayla yazdır`:'Boş hikâye yok',bos?'':'disabled')}${aiBtn('w-books-all','Hepsini baştan yazdır','','ghost')}<button class="btn" data-act="w-copy-all">Tüm metni kopyala</button></div>
   <details class="seripaste"><summary>Hikâyelerin durumu</summary>${ozet}</details></section>
   <div class="seg" style="margin-bottom:12px;max-width:340px"><button data-act="ym" data-v="oku" aria-pressed="${YM==='oku'}">Okuma görünümü</button><button data-act="ym" data-v="duzenle" aria-pressed="${YM==='duzenle'}">Hepsini düzenle</button></div>
@@ -1673,7 +1736,7 @@ function storySahne(s){
   ${fld('Sahne başlığı',sb+'baslik')}${fld('Ne olur?',sb+'ozet',{rows:3})}
   ${(!G().tabs||G().tabs.includes('mekan'))?`<div class="field"><label for="f_m${j}">Mekân</label><select id="f_m${j}" data-b="${sb}mekan">${mekOpts.map(o=>`<option value="${esc(o)}"${o===x.mekan?' selected':''}>${esc(o||'— belirtme —')}</option>`).join('')}</select></div>`:''}</div>`}).join('');
   return `<div class="grid">
-  ${P.sablon?`<div class="field wide"><div class="lbl">Şablon bölümleri</div><div class="checks">
+  ${G().hikaye&&P.sablon?`<div class="field wide"><div class="lbl">Şablon bölümleri</div><div class="checks">
   <label><input type="checkbox" data-b="${b}bolumler.veriEkrani"${s.bolumler.veriEkrani?' checked':''}> Veri ekranı</label>
   <label><input type="checkbox" data-b="${b}bolumler.derinlesme"${s.bolumler.derinlesme?' checked':''}> İkinci deney / derinleşme</label>
   <label><input type="checkbox" data-b="${b}bolumler.dusunBul"${s.bolumler.dusunBul?' checked':''}> Düşün – Bul</label>
@@ -1685,7 +1748,7 @@ function storySahne(s){
 function kurguButun(){
   const s=curStory();
   const list=P.hikayeler.map((x,i)=>`<button class="item" data-act="story-sel" data-id="${x.id}" aria-pressed="${x===s}">${i+1}. ${esc(x.baslik||bosAd())}<small>${x.sahneler.length} sahne${x.metin?' · '+words(x.metin)+' kelime':''}</small></button>`).join('');
-  return `<section class="card"><h2>Genel kurgu</h2><p class="lead">Kitabın tamamını yöneten çatışma, doruk ve çözüm. Yapay zekâ bunları her hikâyede göz önünde tutar.</p><div class="grid">
+  return `<section class="card"><h2>${S_('Genel kurgu','Genel plan')}</h2><p class="lead">${S_('Kitabın tamamını yöneten çatışma, doruk ve çözüm.','Bütün metni yöneten ana noktalar.')} Yapay zekâ bunları her hikâyede göz önünde tutar.</p><div class="grid">
   ${fld('Anlatı yapısı','kurgu.yapi',{opts:YAPILAR,cls:'wide'})}${fld('Ana çatışma','kurgu.catisma',{rows:2})}${fld('Doruk (en gergin an)','kurgu.doruk',{rows:2})}${fld('Çözüm','kurgu.cozum',{rows:2})}${fld('Seri sonu / kapanış fikri','kurgu.sonSoru',{rows:2})}</div></section>
   <section class="card"><h2>Hikâyeler</h2><div class="row" style="margin-bottom:14px"><button class="btn primary" data-act="story-add">+ Hikâye ekle</button>${aiBtn('series-ai','Seri haritası öner')}<label class="row" style="font-size:13px">Hikâye sayısı <input id="nSeri" type="number" min="2" max="12" value="5" style="width:64px"></label></div>
   ${P.hikayeler.length?P.hikayeler.map((x,i)=>`<div class="sovr"><span class="sn">${i+1}</span><div><b>${esc(x.baslik||bosAd())}</b><br><small>${esc(x.anahtarFikir||'')}</small><br><small>${x.sahneler.length} sahne${x.metin?' · '+words(x.metin)+' kelime':''}</small></div><button class="btn sm" data-act="lv-open" data-t="kurgu" data-id="${x.id}">Aç</button></div>`).join(''):'<div class="empty">Henüz hikâye yok. Elle ekle ya da seri haritası iste.</div>'}</section>`;
@@ -1703,7 +1766,7 @@ function yazHikaye(){
   const kar=s.karakterIds.map(id=>P.karakterler.find(c=>c.id===id)).filter(Boolean),mek=names(s.mekanIds,P.mekanlar);
   const guide=`<details class="card guide"${guideOpen?' open':''}><summary>Sahne rehberi · yapay zekâ olmadan kendin yaz</summary>
     <p class="lead">${s.anahtarFikir?'<b>Anahtar fikir:</b> '+esc(s.anahtarFikir)+'<br>':''}${s.soru?'<b>Hikâyenin sorusu:</b> '+esc(s.soru):''}</p>
-    ${sc?`<div class="gnow"><b>Şimdi yazılacak: Sahne ${s.sonrakiSahne+1}/${n} — ${esc(sc.baslik||'')}</b>${sc.mekan?' <em>['+esc(sc.mekan)+']</em>':''}<br>${esc(sc.ozet||'')}<br><small>Bu sahne için yaklaşık ${per} kelime.</small></div>`:(n?'<div class="gnow"><b>Tüm sahneler tamamlandı.</b> Metni gözden geçir, gerekiyorsa kapanış ve etkinlikleri ekle.</div>':'<div class="gnow">Bu hikâyenin sahne planı yok. Kurgu sekmesinden sahne ekleyebilir ya da doğrudan yazabilirsin.</div>')}
+    ${sc?`<div class="gnow"><b>Şimdi yazılacak: Sahne ${s.sonrakiSahne+1}/${n} — ${esc(sc.baslik||'')}</b>${sc.mekan?' <em>['+esc(sc.mekan)+']</em>':''}<br>${esc(sc.ozet||'')}<br><small>Bu sahne için yaklaşık ${per} kelime.</small></div>`:(n?`<div class="gnow"><b>Tüm sahneler tamamlandı.</b> Metni gözden geçir${G().hikaye&&P.sablon?', gerekiyorsa kapanış ve etkinlikleri ekle':''}.</div>`:'<div class="gnow">Bu hikâyenin sahne planı yok. Kurgu sekmesinden sahne ekleyebilir ya da doğrudan yazabilirsin.</div>')}
     ${kar.length?'<div class="gchars"><b>Karakterler:</b> '+kar.map(c=>esc(c.ad)+(c.imza?' (“'+esc(c.imza)+'”)':'')).join(' · ')+'</div>':''}
     ${mek.length?'<div class="gchars"><b>Mekânlar:</b> '+mek.map(esc).join(' · ')+'</div>':''}
     <div class="row"><button class="btn sm" data-act="sc-back"${s.sonrakiSahne>0?'':' disabled'}>← Önceki sahne</button><button class="btn sm primary" data-act="sc-done"${sc?'':' disabled'}>Bu sahneyi tamamladım →</button></div></details>`;
@@ -1712,14 +1775,14 @@ function yazHikaye(){
     <button class="btn sm" data-act="w-undo"${s.gecmis.length?'':' disabled'}>Geri al (${s.gecmis.length})</button>
     <button class="btn sm" data-act="drawer-toggle" aria-expanded="${toolsOpen}">Araçlar</button>
     <button class="btn sm" data-act="focus-toggle">${foc?'Odaktan çık':'Odak modu'}</button></div>
-  ${yb()?`<div class="card yzfmt" data-keep><b>${esc(G().id)} · yazım biçimi:</b> ${esc(yb().fmt)} <small>Önerilen uzunluk ~${yb().w} kelime.</small>${['Belge ve sertifika','Kartlar'].includes(G().id)?' '+canvaLink():''}</div>`:''}
+  ${yb()?`<div class="card yzfmt" data-keep><b>${esc(G().id)} · yazım biçimi:</b> ${esc(yb().fmt)} <small>${esc(P.tur)} · önerilen uzunluk ~${yb().w} kelime.</small>${['Belge ve sertifika','Kartlar'].includes(G().id)?' '+canvaLink():''}</div>`:''}
   <div class="page">${guide}
     <textarea id="metin" data-b="hikayeler.${i}.metin" placeholder="${yb()?'Metnini buraya yaz':'Hikâyeni buraya yaz'}. Yukarıdaki rehber planını gösterir; istersen yapay zekâya da yazdırabilirsin. Her yerini düzenleyebilirsin.">${esc(s.metin)}</textarea>
     <div class="meta" style="margin-top:8px"><span id="wc"></span><span>Hedef: ~${P.hedefKelime} kelime</span><span>Sahne ilerlemesi: ${Math.min(s.sonrakiSahne,n)}/${n}</span></div>
     ${s.kontrol?`<div class="report prose" style="margin-top:12px;max-width:none" id="rep">${md(s.kontrol)}</div>`:'<div id="rep"></div>'}</div>
   <aside class="drawer" id="drawer" aria-label="Yazım araçları"${toolsOpen?'':' hidden'}>
     <div class="row" style="justify-content:space-between"><h3 style="font:600 18px var(--read)">Yazım araçları</h3><button class="btn ghost sm" data-act="drawer-toggle">Kapat ✕</button></div>
-    <div class="card"><h3>Düzenlet</h3><label class="lbl" for="ins" style="font:600 13px var(--ui)">Talimat</label><textarea id="ins" rows="3" placeholder="Örn. Mert’in repliklerini daha heyecanlı yap; sonu daha sıcak bitir."></textarea>
+    <div class="card"><h3>Düzenlet</h3><label class="lbl" for="ins" style="font:600 13px var(--ui)">Talimat</label><textarea id="ins" rows="3" placeholder="Örn. ${esc(INS_G[G().id]||'Mert’in repliklerini daha heyecanlı yap; sonu daha sıcak bitir.')}"></textarea>
       ${aiBtn('w-edit','Tüm metne uygula')}${aiBtn('w-sel','Seçili kısma uygula')}<small>Seçili kısım için metinde bir bölümü işaretle, sonra bu paneli aç.</small></div>
     <div class="card"><h3>Denetle</h3>${aiBtn('w-check','Tutarlılık ve doğruluk denetimi')}${aiBtn('w-sum','Sonraki hikâyeler için özet çıkar')}
       <div class="field"><label for="ozet">Özet (sonraki hikâyelerde süreklilik için kullanılır)</label><textarea id="ozet" rows="3" data-b="hikayeler.${i}.ozet">${esc(s.ozet)}</textarea></div></div>
@@ -2440,7 +2503,7 @@ function viewOnsoz(){
   return `<section class="card"><h2>Önsöz ve kapanış</h2><p class="lead">Kitabın başına önsöz, sonuna kapanış yaz. Yapay zekâ varsa taslağı o yazar; yoksa kendin yazarsın. Burada bitirince Kitap sekmesinde önizlemeye bakıp dosyayı kaydet.</p>
   <div class="checks" style="margin-bottom:12px">${chk('onsoz',oAd+' kitaba eklensin')}${chk('kapanis','Kapanış kitaba eklensin')}</div>
   <div class="grid">${C.onsoz?`<div class="field wide"><label for="onsoz">${oAd}</label><textarea id="onsoz" rows="8" data-b="onsoz" placeholder="Üç paragraf: kimin için, neyi içeriyor, nasıl kullanılır."></textarea><div class="row">${aiBtn('onsoz-ai',oAd+' yazdır')}</div></div>`:''}
-  ${C.kapanis?`<div class="field wide"><label for="kapanis">Seri sonu / kapanış</label><textarea id="kapanis" rows="5" data-b="kapanis" placeholder="Kitabı bağlayan kısa bir kapanış; okura son bir soru ya da çağrı."></textarea><div class="row">${aiBtn('kap-ai','Kapanışı yazdır')}</div></div>`:''}</div>
+  ${C.kapanis?`<div class="field wide"><label for="kapanis">${S_('Seri sonu / kapanış','Kapanış')}</label><textarea id="kapanis" rows="5" data-b="kapanis" placeholder="${S_('Kitabı bağlayan kısa bir kapanış; okura son bir soru ya da çağrı.','Metni toparlayan kısa bir kapanış.')}"></textarea><div class="row">${aiBtn('kap-ai','Kapanışı yazdır')}</div></div>`:''}</div>
   <div class="row" style="margin-top:14px;align-items:center"><span class="${eks.length?'':'ok'}" style="font-size:13px;color:var(--muted)">${eks.length?'Henüz boş: '+eks.join(', '):'✓ Önsöz ve kapanış hazır'}</span><button class="btn primary" data-tab="kitap">Önizlemeye geç →</button></div></section>`;
 }
 function viewKitap(){
@@ -2449,7 +2512,7 @@ function viewKitap(){
   return `${raporSabKart(true)}
   <section class="card"><div class="row" style="justify-content:space-between;align-items:center"><span class="lead" style="margin:0">${st.length} ${G().unit==='hikâye'?'hikâye':'bölüm'} · ${total} kelime</span><span class="row">
   <button class="btn primary" data-act="exp-docx">Word (.docx)</button><button class="btn primary" data-act="exp-pdf">PDF (.pdf)</button><button class="btn" data-act="exp-md">Markdown</button><button class="btn" data-act="exp-html">Web sayfası</button><button class="btn" data-act="exp-txt">Düz metin</button></span></div></section>
-  <section class="card"><h2>Önizleme</h2>${(()=>{const o=cercOnizleme();return o.st?`<div style="${o.st}">${o.ust}`:''})()}<div class="prose" style="${C.hiza==='Orta'?'text-align:center;':''}${C.yazi!=='Normal'?'font-size:'+(CIKTI_YAZI[C.yazi]||1)+'em':''}">${st.length||P.onsoz?`<div class="cover"><div class="up">${esc(P.ustBaslik)}</div><div class="tt">${esc(P.kitapAdi||P.ad)}</div></div>${md(bookMd(true))}`:'<p>Henüz yazılmış hikâye yok. Yaz sekmesinden ilk hikâyeni yazdır.</p>'}</div>${(()=>{const o=cercOnizleme();return o.st?`${o.alt}</div>`:''})()}</section>
+  <section class="card"><h2>Önizleme</h2>${(()=>{const o=cercOnizleme();return o.st?`<div style="${o.st}">${o.ust}`:''})()}<div class="prose" style="${C.hiza==='Orta'?'text-align:center;':''}${C.yazi!=='Normal'?'font-size:'+(CIKTI_YAZI[C.yazi]||1)+'em':''}">${st.length||P.onsoz?`<div class="cover"><div class="up">${esc(P.ustBaslik)}</div><div class="tt">${esc(P.kitapAdi||P.ad)}</div></div>${md(bookMd(true))}`:`<p>${S_('Henüz yazılmış hikâye yok. Yaz sekmesinden ilk hikâyeni yazdır.','Henüz yazılmış metin yok. Yaz sekmesinden ilk metnini yazdır.')}</p>`}</div>${(()=>{const o=cercOnizleme();return o.st?`${o.alt}</div>`:''})()}</section>
   <details class="adv" data-keep="kdis"${KEEP.kdis?' open':''}><summary><b>Kaydet, yedekle ve sayfa ayarları</b> <small>atölye dosyası, yedek, belge, sayfa boyu, çerçeve</small></summary>
   <section class="card"><h2>Kaydet ve yedekle</h2><div class="row"><button class="btn primary" data-act="file-save">Atölye dosyasına kaydet</button><button class="btn" data-act="exp-json">Proje yedeği (.json)</button><button class="btn" data-act="imp-json">Yedekten aç…</button></div>
   <p class="lead" style="margin:10px 0 0">Projelerin bu tarayıcıda saklanır. Başka cihazda devam etmek için yedek dosyası indir.</p></section>
@@ -2656,7 +2719,7 @@ function promptSeri(per){
   return `Sen deneyimli bir Türkçe edebiyat editörüsün. Aşağıda bir hikâye serisinin her hikâyesi için çıkarılmış özetler var (serideki sırayla). Seriyi bütün olarak değerlendir. Yalnızca özetlerde gerçekten bulunanı yaz; uydurma, bilemediğini boş bırak.\n\n${onBilgi()}${sm}\n\n${SERI_SEMA}`;
 }
 const SERI_SEMA=`Yalnızca tek bir JSON nesnesi döndür:
-{"ad":"serinin adı ya da en uygun başlık","okurYas":"${YASLAR.join(' | ')}","tur":"${TURLER.join(' | ')}","okurTanim":"","anaSoru":"serinin bütününün yanıt aradığı soru","ton":"${TONLAR.join(' | ')}","bakis":"${BAKIS.join(' | ')}","kip":"${KIPLER.join(' | ')}","dilSeviyesi":"${DILLER.join(' | ')}","donem":"","atmosfer":"",
+{"ad":"serinin adı ya da en uygun başlık","okurYas":"${YASLAR.join(' | ')}","tur":"${TURLER.join(' | ')}","okurTanim":"","anaSoru":"serinin bütününün yanıt aradığı soru","ton":"${(G().opts.ton||TONLAR).join(' | ')}","bakis":"${BAKIS.join(' | ')}","kip":"${KIPLER.join(' | ')}","dilSeviyesi":"${DILLER.join(' | ')}","donem":"","atmosfer":"",
 "tema":{"ana":"serinin ana teması","mesaj":"","alt":["serideki alt temalar"],"motifler":["seride tekrar eden motifler"]},
 "mekanlar":[{"ad":"","aciklama":"","duyu":""}],
 "karakterler":[{"ad":"","rol":"${ROLLER.join(' | ')}","yas":"","odak":"","kusur":"","istekKorku":"","imza":"","konusma":"","gorunum":"","hikayedeRol":"seri boyunca işlevi ve değişimi"}],
@@ -2665,7 +2728,7 @@ const SERI_SEMA=`Yalnızca tek bir JSON nesnesi döndür:
 Tekrar eden karakterleri ve mekânları tek kayıtta birleştir. Seçenek listesi olan alanlarda yalnızca listedeki ifadelerden birini kullan.`;
 function promptSeriTek(){
   const n=COZ.seri.length,lim=Infinity;
-  return `Sen deneyimli bir Türkçe edebiyat editörü ve hikâye analistisin. Aşağıda bir serinin ${n} hikâyesi sırayla verilmiş. Her hikâyeyi tersten oku (anahtar fikir, soru, sahne planı) ve seriyi bütün olarak değerlendir. Yalnızca metinlerde gerçekten bulunanı yaz; uydurma.\n\n${onBilgi()}${SERI_SEMA.replace('"degerlendirme":','"hikayeler":[{"baslik":"verilen hikâye adını aynen yaz","anahtarFikir":"","soru":"","sahneler":[{"baslik":"","ozet":"","mekan":""}],"tema":{"ana":"","mesaj":"","alt":[]},"kurgu":{"catisma":"","doruk":"","cozum":"","sonSoru":""},"karakterAdlari":["bu hikâyede geçen karakterler"],"mekanAdlari":["bu hikâyede geçen mekânlar"],"degerlendirme":"Yalnızca bu hikâyenin değerlendirmesi; Markdown, en fazla 200 kelime (## Güçlü yönler, ## Zayıf yönler, ## Geliştirme önerileri)"}],\n"degerlendirme":').replace('Yalnızca tek bir JSON nesnesi döndür:','Yalnızca tek bir JSON nesnesi döndür. "hikayeler" dizisi, verilen hikâyelerle aynı sayıda ve aynı sırada olsun:')}\n\n${COZ.seri.map((x,i)=>`=== HİKÂYE ${i+1}: ${x.ad} ===\n${x.metin.slice(0,lim)}`).join('\n\n')}`;
+  return `Sen deneyimli bir Türkçe edebiyat editörü ve ${S_('hikâye','metin')} analistisin. Aşağıda bir serinin ${n} hikâyesi sırayla verilmiş. Her hikâyeyi tersten oku (anahtar fikir, soru, sahne planı) ve seriyi bütün olarak değerlendir. Yalnızca metinlerde gerçekten bulunanı yaz; uydurma.\n\n${onBilgi()}${SERI_SEMA.replace('"degerlendirme":','"hikayeler":[{"baslik":"verilen hikâye adını aynen yaz","anahtarFikir":"","soru":"","sahneler":[{"baslik":"","ozet":"","mekan":""}],"tema":{"ana":"","mesaj":"","alt":[]},"kurgu":{"catisma":"","doruk":"","cozum":"","sonSoru":""},"karakterAdlari":["bu hikâyede geçen karakterler"],"mekanAdlari":["bu hikâyede geçen mekânlar"],"degerlendirme":"Yalnızca bu hikâyenin değerlendirmesi; Markdown, en fazla 200 kelime (## Güçlü yönler, ## Zayıf yönler, ## Geliştirme önerileri)"}],\n"degerlendirme":').replace('Yalnızca tek bir JSON nesnesi döndür:','Yalnızca tek bir JSON nesnesi döndür. "hikayeler" dizisi, verilen hikâyelerle aynı sayıda ve aynı sırada olsun:')}\n\n${COZ.seri.map((x,i)=>`=== HİKÂYE ${i+1}: ${x.ad} ===\n${x.metin.slice(0,lim)}`).join('\n\n')}`;
 }
 function applySeri(o,per){
   const q=norm(Object.assign({id:uid()},cozFields(o)));q.sablon=false;q.ornek=false;q.hikayeler=[];
@@ -2731,7 +2794,7 @@ async function runHH(){
 }
 function promptHH(){
   const L=P.hikayeler.filter(h=>!h.analiz&&!h.cozum&&h.metin&&h.metin.trim());
-  return `Sen deneyimli bir Türkçe edebiyat editörü ve hikâye analistisin. Aşağıda ${L.length} hikâye (ya da bölüm) sırayla verilmiş. Her birini ayrı ayrı, kendi metnine bakarak tersten oku ve değerlendir. Yalnızca metinde gerçekten bulunanı yaz; uydurma.\n\nYalnızca tek bir JSON nesnesi döndür; "hikayeler" dizisi verilen hikâyelerle aynı sayıda ve aynı sırada olsun:\n{"hikayeler":[{"baslik":"verilen hikâye adını aynen yaz","anahtarFikir":"","soru":"","sahneler":[{"baslik":"","ozet":"","mekan":""}],"tema":{"ana":"","mesaj":"","alt":[]},"kurgu":{"catisma":"","doruk":"","cozum":"","sonSoru":""},"karakterler":[{"ad":"","rol":"","hikayedeRol":""}],"mekanlar":[{"ad":""}],"degerlendirme":"Yalnızca bu hikâyenin değerlendirmesi; Markdown, en fazla 250 kelime (## Güçlü yönler, ## Zayıf yönler, ## Geliştirme önerileri)"}]}\n\n${L.map((h,i)=>`=== HİKÂYE ${i+1}: ${h.baslik} ===\n${h.metin}`).join('\n\n')}`;
+  return `Sen deneyimli bir Türkçe edebiyat editörü ve ${S_('hikâye','metin')} analistisin. Aşağıda ${L.length} hikâye (ya da bölüm) sırayla verilmiş. Her birini ayrı ayrı, kendi metnine bakarak tersten oku ve değerlendir. Yalnızca metinde gerçekten bulunanı yaz; uydurma.\n\nYalnızca tek bir JSON nesnesi döndür; "hikayeler" dizisi verilen hikâyelerle aynı sayıda ve aynı sırada olsun:\n{"hikayeler":[{"baslik":"verilen hikâye adını aynen yaz","anahtarFikir":"","soru":"","sahneler":[{"baslik":"","ozet":"","mekan":""}],"tema":{"ana":"","mesaj":"","alt":[]},"kurgu":{"catisma":"","doruk":"","cozum":"","sonSoru":""},"karakterler":[{"ad":"","rol":"","hikayedeRol":""}],"mekanlar":[{"ad":""}],"degerlendirme":"Yalnızca bu hikâyenin değerlendirmesi; Markdown, en fazla 250 kelime (## Güçlü yönler, ## Zayıf yönler, ## Geliştirme önerileri)"}]}\n\n${L.map((h,i)=>`=== HİKÂYE ${i+1}: ${h.baslik} ===\n${h.metin}`).join('\n\n')}`;
 }
 function bolumBir(){
   const many=P.hikayeler.length>1,t=P.tema,k=P.kurgu;
@@ -2770,7 +2833,7 @@ function viewCoz(){
   ${(P.yorumlar||[]).map((y,i)=>`<div class="yorum"><div class="ybox yz"><b>Yazar:</b> ${esc(y.yazar)}</div><div class="ybox ycl"><span class="kar">${esc(y.karar||'Yanıt')}</span><div class="prose" style="max-width:none">${md(y.yanit)}</div>${(y.alt&&y.alt.length)?`<div class="row" style="margin-top:6px;gap:6px">${y.alt.map(a=>`<span class="ychip">${esc(a)}</span>`).join('')}<button class="btn sm" data-act="yorum-alt" data-i="${i}"${y.uygulandi?' disabled':''}>${y.uygulandi?'Alt temalara eklendi':'Alt temalara ekle'}</button></div>`:''}</div><div style="text-align:right"><button class="btn ghost sm" data-act="yorum-del" data-i="${i}">Sil</button></div></div>`).join('')}</section>`:''}
   ${P.analiz&&curStory()&&curStory().metin.trim()?`<section class="card"><h2>Çözümlemeye göre yeniden düzenle</h2><p class="lead">Çıkarılan bilgilere ve değerlendirmeye bakarak hikâyeyi düzeltir. Önceki hâli <b>Yaz</b> sekmesindeki <b>Geri al</b> ile geri getirebilirsin.</p>
   <div class="checks">${DUZ.map(x=>`<label><input type="checkbox" data-cz="duz.${x[0]}"${COZ.duz[x[0]]?' checked':''}> ${x[1]}</label>`).join('')}</div>
-  <div class="field wide" style="margin-top:10px"><label for="duzek">Ek talimat (isteğe bağlı)</label><textarea id="duzek" rows="2" placeholder="Örn. Sonu daha sıcak bitir; Mert\'in repliklerini kısalt.">${esc(COZ.duz.ek)}</textarea></div>
+  <div class="field wide" style="margin-top:10px"><label for="duzek">Ek talimat (isteğe bağlı)</label><textarea id="duzek" rows="2" placeholder="Örn. ${esc(INS_G[G().id]||'Sonu daha sıcak bitir; Mert’in repliklerini kısalt.')}">${esc(COZ.duz.ek)}</textarea></div>
   <div class="row" style="margin-top:12px">${aiBtn('coz-edit','Hikâyeyi yeniden düzenle')}</div></section>`:''}
   ${P.analiz?`<details class="adv" data-keep="cozgiris"${KEEP.cozgiris?' open':''}><summary><b>Metin ve çözümleme girişi</b> <small>yeni metin yapıştır ya da yeniden çözümle</small></summary>${cozCard()}</details>`:''}
   ${gorselCoz()}`;
@@ -2783,7 +2846,7 @@ function promptCoz(text=COZ.metin,lim=Infinity,notlu=false,ctx=''){
 Yalnızca tek bir JSON nesnesi döndür (başka açıklama ya da kod bloğu yazma). Şu yapıda olsun:
 {
  "kitapTuru":"${GENRES.map(g=>g.id).join(' | ')}", "ad":"proje adı (kitap ya da hikâye başlığı)", "okurYas":"${(G().opts.okurYas||YASLAR).join(' | ')}", "tur":"${(G().tur||TURLER).join(' | ')}", "okurTanim":"metnin hitap ettiği okur", "anaSoru":"hikâyenin yanıt aradığı ana soru",
- "ton":"${TONLAR.join(' | ')}", "bakis":"${BAKIS.join(' | ')}", "kip":"${KIPLER.join(' | ')}", "dilSeviyesi":"${DILLER.join(' | ')}",
+ "ton":"${(G().opts.ton||TONLAR).join(' | ')}", "bakis":"${BAKIS.join(' | ')}", "kip":"${KIPLER.join(' | ')}", "dilSeviyesi":"${DILLER.join(' | ')}",
  "donem":"hikâyenin geçtiği dönem", "atmosfer":"mevsim, hava, atmosfer",
  "tema":{"ana":"ana tema","mesaj":"hikâyenin verdiği mesaj ya da öğretici ilke","alt":["alt tema"],"motifler":["tekrar eden motif veya sembol"]},
  "mekanlar":[{"ad":"","aciklama":"","duyu":"görme, ses, koku gibi duyusal ayrıntılar"}],
@@ -2823,7 +2886,7 @@ function promptYorum(){
   const s=curStory(),th=(P.yorumlar||[]).slice(-3).map(y=>`Yazar: ${y.yazar}\nClaude (${y.karar}): ${String(y.yanit).slice(0,600)}`).join('\n\n');
   return `Sen dürüst ve yapıcı bir Türkçe hikâye editörüsün. Hikâyenin yazarı, senin değerlendirmene bir not yazdı. Notu hikâyenin kendisine bakarak tart: yazar haklıysa ya da niyeti hikâyeye uyuyorsa açıkça onayla; uymuyorsa nedenini nazikçe söyle ve hikâyeyi bozmadan uygulanabilecek somut bir öneri ver (hangi sahnede, hangi cümleyle). Yazarı memnun etmek için fikrini değiştirme; gerçekten ne düşündüğünü yaz.
 
-=== HİKÂYE DOSYASI ===
+=== ${S_('HİKÂYE DOSYASI','PROJE DOSYASI')} ===
 ${bible()}
 
 === DEĞERLENDİRME ===
@@ -2934,7 +2997,7 @@ async function run(act,el){
     case 'hh-run':await runHH();break;
     case 'char-ai':{
       const n=Math.max(1,Math.min(8,+($('#nChar').value)||3));
-      const r=await suggestJSON(`${jsonHead()}Bu hikâye dünyasına uygun ${n} yeni karakter öner. Mevcut karakterleri (${P.karakterler.map(c=>c.ad).join(', ')||'yok'}) tekrar etme; onlarla tamamlayıcı olsunlar.\nYalnızca bir JSON dizisi ver. Her öğe şu alanlara sahip olsun: {"ad":"","rol":"${ROLLER.join('|')}","yas":"","odak":"","kusur":"","istekKorku":"","imza":"","konusma":"","gorunum":"","hikayedeRol":""}. Tüm değerler Türkçe ve kısa olsun.`,'Karakter öneriliyor');
+      const r=await suggestJSON(`${jsonHead()}${S_('Bu hikâye dünyasına','Bu projeye')} uygun ${n} yeni karakter öner. Mevcut karakterleri (${P.karakterler.map(c=>c.ad).join(', ')||'yok'}) tekrar etme; onlarla tamamlayıcı olsunlar.\nYalnızca bir JSON dizisi ver. Her öğe şu alanlara sahip olsun: {"ad":"","rol":"${ROLLER.join('|')}","yas":"","odak":"","kusur":"","istekKorku":"","imza":"","konusma":"","gorunum":"","hikayedeRol":""}. Tüm değerler Türkçe ve kısa olsun.`,'Karakter öneriliyor');
       if(r){r.forEach(c=>P.karakterler.push(norm({karakterler:[c]}).karakterler[0]));save();render();toast(r.length+' karakter eklendi')}break}
     case 'fld-ai':{
       const pth=el.dataset.p,lb=el.dataset.l||'bu alan',cur=String(getPath(P,pth)||'').trim();
@@ -2942,13 +3005,13 @@ async function run(act,el){
       if(mh&&P.hikayeler[+mh[1]])ctx=storyBrief(P.hikayeler[+mh[1]])+'\n\n';
       let hedef='';if(mk&&P.karakterler[+mk[1]])hedef=` Bu alan "${P.karakterler[+mk[1]].ad}" karakterine ait.`;if(mm&&P.mekanlar[+mm[1]])hedef=` Bu alan "${P.mekanlar[+mm[1]].ad}" mekânına ait.`;
       try{
-        const r=await ai(`${jsonHead()}${ctx}Hikâye dosyasındaki diğer bilgilerle tutarlı olacak şekilde şu alan için bir öneri yaz: "${lb}".${hedef}${cur?` Mevcut değer: "${cur}". Bunu geliştiren ya da farklı bir açıdan alternatif sun.`:''} Alanın niteliğine uygun, doğrudan kullanılabilir, kısa Türkçe metin yaz (alan kısa bir ifade istiyorsa tek cümle ya da ifade, uzun açıklama istiyorsa en çok 2–3 cümle). Başlık, tırnak, açıklama ya da "Öneri:" gibi bir ön ek yazma; yalnızca alanın içeriğini ver.`,{label:'Öneri hazırlanıyor'});
+        const r=await ai(`${jsonHead()}${ctx}${S_('Hikâye','Proje')} dosyasındaki diğer bilgilerle tutarlı olacak şekilde şu alan için bir öneri yaz: "${lb}".${hedef}${cur?` Mevcut değer: "${cur}". Bunu geliştiren ya da farklı bir açıdan alternatif sun.`:''} Alanın niteliğine uygun, doğrudan kullanılabilir, kısa Türkçe metin yaz (alan kısa bir ifade istiyorsa tek cümle ya da ifade, uzun açıklama istiyorsa en çok 2–3 cümle). Başlık, tırnak, açıklama ya da "Öneri:" gibi bir ön ek yazma; yalnızca alanın içeriğini ver.`,{label:'Öneri hazırlanıyor'});
         const t=String((r&&r.text)||r||'').trim().replace(/^["“”]+|["“”]+$/g,'');
         if(t){FSUG[pth]=t;render()}else toast('Öneri alınamadı. Yeniden dene.');
       }catch(e){err(e)}break}
     case 'tag-ai':{
       const p=el.dataset.p,tur=p==='tema.alt'?'alt tema':'motif ve sembol';
-      const r=await suggestJSON(`${jsonHead()}Bu hikâye için 6 ${tur} öner; mevcut olanları (${getPath(P,p).join(', ')||'yok'}) tekrar etme. Yalnızca kısa Türkçe ifadelerden oluşan bir JSON dizisi ver. Örnek: ["…","…"]`,'Öneri hazırlanıyor');
+      const r=await suggestJSON(`${jsonHead()}${tb('Bu hikâye')} için 6 ${tur} öner; mevcut olanları (${getPath(P,p).join(', ')||'yok'}) tekrar etme. Yalnızca kısa Türkçe ifadelerden oluşan bir JSON dizisi ver. Örnek: ["…","…"]`,'Öneri hazırlanıyor');
       if(r){SUG[p]=r.map(String).slice(0,8);render()}break}
     case 'bet-ai':{
       const o=await ai(`${jsonHead()}Betimleme planı hazırla. Yalnızca mevcut mekân ve karakterler için, kısa ve somut yaz (her biri 1–2 cümle). Yalnızca bir JSON nesnesi ver: {"uslup":"kitabın betimleme üslubu, 1 cümle","mekanlar":[{"ad":"mevcut mekân adı","betim":"okurun göreceği ışık, koku, ses, ayrıntı"}],"karakterler":[{"ad":"mevcut karakter adı","gorunum":"görünüm, beden dili, eşyası"}]}`,{label:'Betimleme öneriliyor',json:true}).catch(e=>{err(e);return null});
@@ -2960,7 +3023,7 @@ async function run(act,el){
       else if(o!==null)toast('Öneri okunamadı. Yeniden dene.');break}
     case 'bet-hikaye-ai':{
       if(!s){toast('Önce bir hikâye seç.');break}
-      const o=await ai(`${jsonHead()}${storyBrief(s)}\n\nBu hikâye için betimleme planı öner. Yalnızca bir JSON nesnesi ver: {"acilis":"açılış sahnesinin betimlemesi, 2 cümle","imge":"hikâye boyunca dönecek nesne, ses ya da görüntü","duyular":["2-3 duyu"]}`,{label:'Betimleme öneriliyor',json:true}).catch(e=>{err(e);return null});
+      const o=await ai(`${jsonHead()}${storyBrief(s)}\n\n${tb('Bu hikâye')} için betimleme planı öner. Yalnızca bir JSON nesnesi ver: {"acilis":"açılış sahnesinin betimlemesi, 2 cümle","imge":"hikâye boyunca dönecek nesne, ses ya da görüntü","duyular":["2-3 duyu"]}`,{label:'Betimleme öneriliyor',json:true}).catch(e=>{err(e);return null});
       if(o&&typeof o==='object'&&!Array.isArray(o)){
         if(o.acilis&&!s.betimle.acilis)s.betimle.acilis=String(o.acilis);
         if(o.imge&&!s.betimle.imge)s.betimle.imge=String(o.imge);
@@ -2975,16 +3038,16 @@ Kurallar: Resim önerisinde çizilecek/çekilecek şeyi açıklamada anlat; resm
       if(r){GSUG[s.id]=r.filter(o=>o&&GTUR.includes(o.tur)).slice(0,5).map(o=>({tur:o.tur,baslik:String(o.baslik||''),aciklama:String(o.aciklama||''),yer:GYER.includes(o.yer)?o.yer:'Bölüm sonu',n:Math.max(1,+o.n||1),hedef:String(o.hedef||''),tip:GTIP.includes(o.tip)?o.tip:'Sütun',satirlar:String(o.satirlar||''),birim:String(o.birim||''),simge:String(o.simge||''),neden:String(o.neden||'')}));render();if(!GSUG[s.id].length)toast('Öneri çıkmadı.')}
       break}
     case 'place-ai':{
-      const r=await suggestJSON(`${jsonHead()}Bu hikâye için 3 mekân öner; mevcut mekânları (${P.mekanlar.map(m=>m.ad).join(', ')||'yok'}) tekrar etme. Yalnızca bir JSON dizisi ver: [{"ad":"","aciklama":"2 cümle","duyu":"ses, koku, ışık"}]`,'Mekân öneriliyor');
+      const r=await suggestJSON(`${jsonHead()}${tb('Bu hikâye')} için 3 mekân öner; mevcut mekânları (${P.mekanlar.map(m=>m.ad).join(', ')||'yok'}) tekrar etme. Yalnızca bir JSON dizisi ver: [{"ad":"","aciklama":"2 cümle","duyu":"ses, koku, ışık"}]`,'Mekân öneriliyor');
       if(r){r.forEach(m=>P.mekanlar.push(norm({mekanlar:[m]}).mekanlar[0]));save();render()}break}
     case 'series-ai':{
       const n=Math.max(2,Math.min(12,+($('#nSeri').value)||5));
-      const r=await suggestJSON(`${jsonHead()}Bu kitap için ${n} hikâyelik bir seri haritası öner. Her hikâyenin sorusu bir öncekinin sonunda bırakılan sorudan doğsun; hikâyeler basitten karmaşığa ilerlesin. Mevcut hikâyeler: ${P.hikayeler.map(x=>x.baslik).join('; ')||'yok'} (bunları tekrar etme).\nYalnızca bir JSON dizisi ver: [{"baslik":"","anahtarFikir":"tek cümlelik iddia","soru":"sonraki hikâyeye bırakılan soru"}]`,'Seri haritası hazırlanıyor');
+      const r=await suggestJSON(`${jsonHead()}${S_(`Bu kitap için ${n} hikâyelik bir seri haritası öner. Her hikâyenin sorusu bir öncekinin sonunda bırakılan sorudan doğsun; hikâyeler basitten karmaşığa ilerlesin.`,`Bu proje için ${n} ${G().unit==='şiir'?'şiirlik':'bölümlük'} bir plan öner. Sıra, ${G().id} türünün (${P.tur}) kendi mantığına uysun; her başlık ayrı bir işlev görsün.`)} Mevcut hikâyeler: ${P.hikayeler.map(x=>x.baslik).join('; ')||'yok'} (bunları tekrar etme).\nYalnızca bir JSON dizisi ver: [{"baslik":"","anahtarFikir":"tek cümlelik iddia","soru":"sonraki hikâyeye bırakılan soru"}]`,'Seri haritası hazırlanıyor');
       if(r){const mk=P.mekanlar[0]?[P.mekanlar[0].id]:[],ck=P.karakterler.map(c=>c.id);r.forEach(h=>P.hikayeler.push(norm({hikayeler:[Object.assign({},h,{karakterIds:ck,mekanIds:mk})]}).hikayeler[0]));
         selStory=P.hikayeler[P.hikayeler.length-r.length].id;save();render();toast(r.length+' hikâye eklendi')}break}
     case 'scene-ai':{
       if(!s)return;const n=Math.max(2,Math.min(12,+($('#nSahne').value)||5));
-      const r=await suggestJSON(`${jsonHead()}${prevBlock(s)}${storyBrief(s)}\n\nBu hikâye için ${n} sahnelik bir plan öner. Planda sorunun ortaya çıkışı, tahminler, deney ya da eylem, sonuç ve sonraki hikâyeye geçiş olsun. Yalnızca bir JSON dizisi ver: [{"baslik":"","ozet":"2 cümle","mekan":"${P.mekanlar.map(m=>m.ad).join('|')||''}"}]`,'Sahne planı hazırlanıyor');
+      const r=await suggestJSON(`${jsonHead()}${prevBlock(s)}${storyBrief(s)}\n\n${S_(`Bu hikâye için ${n} sahnelik bir plan öner. ${G().hikaye&&P.sablon?'Planda sorunun ortaya çıkışı, tahminler, deney ya da eylem, sonuç ve sonraki hikâyeye geçiş olsun.':'Planda giriş, gelişen olaylar, doruk ve kapanış olsun.'}`,`Bu metin için ${n} alt bölümlük bir plan öner. Plan şu biçime uysun: ${(yb()||{}).fmt}`)} Yalnızca bir JSON dizisi ver: [{"baslik":"","ozet":"2 cümle","mekan":"${P.mekanlar.map(m=>m.ad).join('|')||''}"}]`,'Sahne planı hazırlanıyor');
       if(r){s.sahneler=r.map(x=>norm({hikayeler:[{sahneler:[x]}]}).hikayeler[0].sahneler[0]);s.sonrakiSahne=0;save();render()}break}
     case 'w-all':if(s&&await stream(s,promptAll(s),t=>t.trim(),'Hikâye yazılıyor')){s.sonrakiSahne=s.sahneler.length;s.kapandi=P.sablon;save();refreshTools()}break;
     case 'w-next':{if(!s||!s.sahneler[s.sonrakiSahne])return;const base=(s.metin||'').replace(/\s+$/,'');
@@ -3000,10 +3063,10 @@ Kurallar: Resim önerisinde çizilecek/çekilecek şeyi açıklamada anlat; resm
       try{const r=await ai(`${S_('Aşağıdaki hikâyeyi 3–4 cümleyle özetle. Karakterlerin ne öğrendiğini ve sonda açık kalan soruyu belirt.','Aşağıdaki metni 3–4 cümleyle özetle. Ana noktaları ve açık kalan konuyu belirt.')} Yalnızca özeti yaz.\n\n${s.metin}`,{label:'Özet çıkarılıyor'});s.ozet=r.text.trim();save();refreshTools()}catch(e){err(e)}break}
     case 'w-check':{if(!s||!s.metin.trim()){toast('Denetlenecek metin yok.');return}
       try{const rep=$('#rep');if(rep)rep.className='report prose';
-        const r=await ai(`${edRol()} Aşağıdaki proje dosyasına ve metne bakarak kısa bir denetim raporu yaz (en fazla 300 kelime, Markdown). ${yb()?'Şu başlıkları kullan: “Tür ve biçim uygunluğu” (bu türün kalıbına uyuyor mu, uzunluk uygun mu), “Tutarlılık”, “Bilgi doğruluğu” (doğrulanması gereken her gerçek iddiayı listele), “Okura uygunluk”, “Üslup ve tekrar”, “Önerilen üç düzeltme”.':'Şu başlıkları kullan: “Tutarlılık” (karakter ve olay uyumu), “Karakter sesi”, “Bilgi doğruluğu” (doğrulanması gereken her gerçek iddiayı listele; emin olmadığın şeyi belirt), “Okura uygunluk”, “Üslup ve tekrar”, “Önerilen üç düzeltme”.'} Eleştirin somut olsun, metinden alıntıla.\n\n=== HİKÂYE DOSYASI ===\n${bible()}\n\n=== METİN ===\n${s.metin}`,{label:'Denetleniyor',onText:({text})=>{if(rep){rep.className='report prose';rep.style.maxWidth='none';rep.style.marginTop='12px';rep.innerHTML=md(text)}}});
+        const r=await ai(`${edRol()} Aşağıdaki proje dosyasına ve metne bakarak kısa bir denetim raporu yaz (en fazla 300 kelime, Markdown). ${yb()?'Şu başlıkları kullan: “Tür ve biçim uygunluğu” (bu türün kalıbına uyuyor mu, uzunluk uygun mu), “Tutarlılık”, “Bilgi doğruluğu” (doğrulanması gereken her gerçek iddiayı listele), “Okura uygunluk”, “Üslup ve tekrar”, “Önerilen üç düzeltme”.':'Şu başlıkları kullan: “Tutarlılık” (karakter ve olay uyumu), “Karakter sesi”, “Bilgi doğruluğu” (doğrulanması gereken her gerçek iddiayı listele; emin olmadığın şeyi belirt), “Okura uygunluk”, “Üslup ve tekrar”, “Önerilen üç düzeltme”.'} Eleştirin somut olsun, metinden alıntıla.\n\n=== ${S_('HİKÂYE DOSYASI','PROJE DOSYASI')} ===\n${bible()}\n\n=== METİN ===\n${s.metin}`,{label:'Denetleniyor',onText:({text})=>{if(rep){rep.className='report prose';rep.style.maxWidth='none';rep.style.marginTop='12px';rep.innerHTML=md(text)}}});
         s.kontrol=r.text;save()}catch(e){err(e)}break}
-    case 'onsoz-ai':{try{const r=await ai(`${jsonHead()}Bu kitap için üç paragraflık bir önsöz yaz. 1. paragraf: kitap kimin için yazıldı, ana soru ne. 2. paragraf: kitapta ${P.hikayeler.length} hikâye var; ortak çizgiyi tanıt. 3. paragraf: hikâye sonlarındaki etkinliklerin nasıl kullanılacağını anlat; güvenlik uyarısı gerekiyorsa ekle. Hikâyeler: ${P.hikayeler.map(x=>x.baslik).join('; ')}.\nYalnızca önsöz metnini yaz; başlık koyma. Okura doğrudan, sıcak bir dille seslen.`,{label:'Önsöz yazılıyor',onText:({text})=>{P.onsoz=text;const t=$('#onsoz');if(t)t.value=text}});P.onsoz=r.text.trim();save();render()}catch(e){err(e);save()}break}
-    case 'kap-ai':{try{const r=await ai(`${jsonHead()}Kitabın kapanış (Seri Sonu) paragrafını yaz: karakterler bu yolculukta ne öğrendi? Okura son bir soru ya da çağrı bırak. 1–2 paragraf, başlık yok. Hikâyeler: ${P.hikayeler.map(x=>x.baslik+(x.ozet?' — '+x.ozet:'')).join('; ')}.`,{label:'Kapanış yazılıyor',onText:({text})=>{P.kapanis=text;const t=$('#kapanis');if(t)t.value=text}});P.kapanis=r.text.trim();save();render()}catch(e){err(e);save()}break}
+    case 'onsoz-ai':{try{const r=await ai(`${jsonHead()}${S_(`Bu kitap için üç paragraflık bir önsöz yaz. 1. paragraf: kitap kimin için yazıldı, ana soru ne. 2. paragraf: kitapta ${P.hikayeler.length} hikâye var; ortak çizgiyi tanıt. 3. paragraf: ${P.sablon?'hikâye sonlarındaki etkinliklerin nasıl kullanılacağını anlat; güvenlik uyarısı gerekiyorsa ekle':'okuru metne davet et'}. Hikâyeler: ${P.hikayeler.map(x=>x.baslik).join('; ')}.`,`Bu çalışma (${G().id} — ${P.tur}) için türüne uygun, kısa bir giriş yazısı yaz: kimin için, neyi içeriyor, nasıl kullanılır. Olmayan etkinlik, veri ya da kaynaktan söz etme. Bölümler: ${P.hikayeler.map(x=>x.baslik).join('; ')}.`)}\nYalnızca metni yaz; başlık koyma. Ton: ${P.ton}.`,{label:'Önsöz yazılıyor',onText:({text})=>{P.onsoz=text;const t=$('#onsoz');if(t)t.value=text}});P.onsoz=r.text.trim();save();render()}catch(e){err(e);save()}break}
+    case 'kap-ai':{try{const r=await ai(`${jsonHead()}${S_('Kitabın kapanış (Seri Sonu) paragrafını yaz: karakterler bu yolculukta ne öğrendi? Okura son bir soru ya da çağrı bırak.',`Bu çalışma (${G().id} — ${P.tur}) için türüne uygun bir kapanış yaz: ana sonucu toparla; gerekiyorsa sonraki adımı söyle. Olmayan karakter ya da olay ekleme.`)} 1–2 paragraf, başlık yok. ${S_('Hikâyeler','Bölümler')}: ${P.hikayeler.map(x=>x.baslik+(x.ozet?' — '+x.ozet:'')).join('; ')}.`,{label:'Kapanış yazılıyor',onText:({text})=>{P.kapanis=text;const t=$('#kapanis');if(t)t.value=text}});P.kapanis=r.text.trim();save();render()}catch(e){err(e);save()}break}
   }
 }
 
@@ -3150,6 +3213,7 @@ document.addEventListener('input',e=>{
   if(el.dataset&&el.dataset.cz){const k=el.dataset.cz,v=el.type==='checkbox'?el.checked:el.value;if(k.startsWith('duz.'))COZ.duz[k.slice(4)]=v;else COZ[k]=v;return}
   if(!b)return;
   const v=el.type==='checkbox'?el.checked:el.type==='number'?(+el.value||0):el.value;
+  if(b==='tur'){setPath(P,b,v);const a=altF(),y=YB[G().id];if(a&&a.w)P.hedefKelime=a.w;else if(y&&!G().hikaye)P.hedefKelime=y.w;save();render();return}
   if(b==='cikti.sablon'){const sab=(CIKTI_SAB[P.kitapTuru]||_SAB_K).find(x=>x[0]===v);if(sab){P.cikti=Object.assign({},cikti(P),sab[1]);save();render()}return}
   if(/^cikti\./.test(b)){P.cikti=Object.assign({},cikti(P),{[b.slice(6)]:v});save();render();return}
   setPath(P,b,v);if(/^cerceve\./.test(b)){save();render();return}if(/^gorseller\.\d+\./.test(b))gInput(b);if(b==='ad'){const o=$('#projsel option:checked');if(o)o.textContent=v}
@@ -3201,6 +3265,8 @@ document.addEventListener('click',e=>{
       P.kitapTuru=g.id;P.cikti=null;
       if(!g.hikaye){P.sablon=false;if(YB[g.id])P.hedefKelime=YB[g.id].w}
       if(!g.tur.includes(P.tur))P.tur=g.tur[0];
+      if(altF()&&altF().w)P.hedefKelime=altF().w;
+      if(g.opts.ton&&!g.opts.ton.includes(P.ton))P.ton=g.opts.ton[0];else if(!g.opts.ton&&!TONLAR.includes(P.ton))P.ton=TONLAR[0];
       P.okurYas=yasEs(P.okurYas,g.opts.okurYas||YASLAR);
       const yo=g.opts['kurgu.yapi']||YAPILAR;if(!yo.includes(P.kurgu.yapi))P.kurgu.yapi=yo[0];
       save();render();toast('Yazı türü: '+g.id);break}
